@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chavitos-pwa-v2';
+const CACHE_NAME = 'chavitos-pwa-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -60,12 +60,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // External CDN (PDF.js / Tesseract.js)
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res && res.status === 200) {
+        if (res && res.status === 200 && !url.pathname.endsWith('.traineddata.gz')) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
         }
         return res;
       })
