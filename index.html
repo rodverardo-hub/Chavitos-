@@ -142,7 +142,7 @@
       gap: 10px;
     }
     .after-pay-left span { display: block; font-size: 11.5px; color: #A7F3D0; font-weight: 700; }
-    .after-pay-left small { display: block; font-size: 10.5px; color: rgba(255,255,255,0.75); margin-top: 1px; }
+    .after-pay-left small { display: block; font-size: 10.5px; color: rgba(255,255,255,0.78); margin-top: 2px; line-height: 1.3; }
     .after-pay-val { font-size: 17px; font-weight: 800; color: #6EE7B7; white-space: nowrap; }
     .after-pay-val.negative { color: #FCA5A5; }
 
@@ -188,7 +188,7 @@
     .split-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
     .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 
-    /* UNIFIED HORIZONTALLY SCROLLABLE COLUMN CHART (TODO + VARIABLES) */
+    /* UNIFIED HORIZONTALLY SCROLLABLE COLUMN CHART */
     .col-scroll {
       display: flex;
       gap: 10px;
@@ -203,13 +203,12 @@
     .col-scroll::-webkit-scrollbar-thumb { background: #C7D7D1; border-radius: 99px; }
 
     .col-unit {
-      flex: 0 0 64px;
+      flex: 0 0 66px;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
     }
-    /* When <= 5 columns, fill width evenly */
     .col-scroll.fit-5 .col-unit { flex: 1 0 56px; }
 
     .col-plot {
@@ -267,6 +266,13 @@
     .col-meta { font-size: 9.5px; font-weight: 600; color: #748B84; margin-top: 3px; white-space: nowrap; }
     .chart-hint { text-align: center; font-size: 11px; color: var(--muted); margin-top: 6px; }
 
+    .close-month-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px;
+    }
+    .close-month-info strong { display: block; font-size: 13px; color: var(--text); }
+    .close-month-info small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
     /* FIXED EXPENSES */
     .pill-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .stat-pill { flex: 1; min-width: 120px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
@@ -275,7 +281,7 @@
     .stat-pill.paid strong { color: var(--emerald-600); }
     .stat-pill.pending strong { color: #B45309; }
 
-    .fixed-item { display: flex; align-items: center; gap: 11px; padding: 11px 4px; border-bottom: 1px solid var(--border); }
+    .fixed-item { display: flex; align-items: center; gap: 9px; padding: 11px 2px; border-bottom: 1px solid var(--border); }
     .fixed-item:last-child { border-bottom: none; }
     .chk-box {
       width: 24px; height: 24px; border-radius: 7px; border: 2px solid #B5C7C0;
@@ -284,9 +290,9 @@
     }
     .chk-box.checked { background: var(--emerald-500); border-color: var(--emerald-500); }
     .fixed-info { flex: 1; min-width: 0; }
-    .fixed-name { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fixed-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fixed-item.is-paid .fixed-name { color: var(--muted); text-decoration: line-through; }
-    .fixed-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .fixed-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .fixed-link-tag {
       display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
       font-size: 10.5px; font-weight: 700; color: #065F46; background: #ECFDF5;
@@ -294,8 +300,19 @@
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       cursor: pointer;
     }
-    .fixed-amt { font-size: 14px; font-weight: 800; color: var(--text); background: var(--surface-soft); border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px; cursor: pointer; white-space: nowrap; }
+    .fixed-amt {
+      font-size: 13.5px; font-weight: 800; color: var(--text); background: var(--surface-soft);
+      border: 1px solid var(--border); border-radius: 9px; padding: 5px 8px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .fixed-rm {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: #fff; color: var(--muted); font-size: 13px; font-weight: 800;
+      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+    .fixed-rm:active { background: var(--red-100); color: #B91C1C; border-color: #FCA5A5; }
 
+    /* LINK PICKER & CATEGORY PICKER */
     .link-tx-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; margin-bottom: 12px; padding-right: 2px; }
     .link-tx-item {
       width: 100%; text-align: left; background: var(--surface-soft);
@@ -313,6 +330,15 @@
     .link-cat-pill.match { background: var(--emerald-100); color: #065F46; }
     .link-tx-amt { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; }
 
+    .existing-cat-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 11px; margin-bottom: 8px;
+    }
+    .existing-cat-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .cat-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .existing-cat-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     /* BUTTONS */
     .btn {
       border: none; border-radius: 13px; padding: 11px 15px; font-size: 14px; font-weight: 700;
@@ -324,6 +350,7 @@
     .btn-primary { background: var(--emerald-900); color: #fff; }
     .btn-emerald { background: var(--emerald-500); color: #fff; }
     .btn-soft { background: #E7F2EE; color: var(--emerald-900); }
+    .btn-amber { background: var(--amber-100); color: var(--amber-900); }
     .btn-danger { background: var(--red-100); color: #B91C1C; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
     .btn-block { width: 100%; }
@@ -367,20 +394,16 @@
     .tx-del { background: transparent; border: 1px solid var(--border); color: var(--muted); width: 32px; height: 32px; border-radius: 9px; cursor: pointer; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
     .rule-prompt { margin-top: 8px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 10px; padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #065F46; }
 
-    /* HISTORIAL (FIXED — ZERO OVERFLOW) */
-    .toggle-card { background: var(--surface); border: 1px solid var(--border); border-radius: 15px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-    .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; inset: 0; background: #CBD5E1; border-radius: 99px; cursor: pointer; transition: 0.2s; }
-    .slider::before { content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
-    .switch input:checked + .slider { background: var(--emerald-500); }
-    .switch input:checked + .slider::before { transform: translateX(20px); }
-
+    /* HISTORIAL */
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 13px; }
     .kpi-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; min-width: 0; }
     .kpi-tile small { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 4px; }
     .kpi-tile strong { font-size: 14.5px; font-weight: 800; color: var(--text); }
     .kpi-tile strong.green { color: var(--emerald-600); }
+
+    .hchart-legend {
+      display: flex; gap: 14px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px;
+    }
 
     .hchart-scroll {
       width: 100%;
@@ -458,7 +481,7 @@
     .month-card-right strong { display: block; font-size: 14.5px; }
     .month-card-right span { font-size: 11.5px; font-weight: 700; }
 
-    /* COLOR PICKER SWATCHES */
+    /* COLOR PICKER & CHECKBOXES */
     .color-row { display: flex; gap: 9px; flex-wrap: wrap; }
     .color-swatch {
       width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent;
@@ -469,7 +492,7 @@
     .check-row {
       display: flex; align-items: flex-start; gap: 10px;
       background: var(--surface-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; cursor: pointer;
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; cursor: pointer;
     }
     .check-row input { width: 19px; height: 19px; accent-color: var(--emerald-600); margin-top: 1px; flex-shrink: 0; }
     .check-row strong { display: block; font-size: 13px; color: var(--text); }
@@ -492,9 +515,9 @@
     .modal-backdrop.open { display: flex; }
     .modal-sheet { width: 100%; max-width: 540px; max-height: 86dvh; overflow-y: auto; background: var(--surface); border-radius: 24px 24px 0 0; padding: 18px 18px calc(22px + var(--safe-bottom)); animation: slideUp 0.22s ease; }
     @keyframes slideUp { from { transform: translateY(35px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
     .modal-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
-    .close-btn { background: #EEF3F1; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text); }
+    .close-btn { background: #EEF3F1; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text); flex-shrink: 0; }
 
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
@@ -509,7 +532,7 @@
       opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 120; max-width: 90vw; text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+    .empty-state { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -540,7 +563,7 @@
           <input type="file" id="quickJsonInput" accept="application/json" style="display:none;" />
         </div>
 
-        <!-- HERO: SALDO EN CUENTA + LO QUE QUEDARIA TRAS PAGAR PENDIENTES + RESUMEN NOMINA -->
+        <!-- HERO: SALDO REAL + TRAS PAGAR FIJOS Y VARIABLES + RESUMEN NOMINA -->
         <div class="hero-card">
           <div class="hero-top">
             <div class="hero-bal-wrap" id="editBalanceBtn">
@@ -557,15 +580,15 @@
           <div class="after-pay-box">
             <div class="after-pay-left">
               <span>Te quedaría tras pagar todo</span>
-              <small id="afterPayNote">Fijos pendientes: 0,00 €</small>
+              <small id="afterPayNote">Fijos pend. 0 € · Vars rest. 0 €</small>
             </div>
             <div class="after-pay-val" id="afterPayVal">—</div>
           </div>
 
           <div class="hero-stats">
             <div class="hero-stat"><small>Fijos mes</small><strong id="heroFixed">0 €</strong></div>
-            <div class="hero-stat"><small>Variables</small><strong id="heroVar">0 €</strong></div>
-            <div class="hero-stat"><small>Ahorro real</small><strong id="heroSavings" class="save-pos">0 €</strong></div>
+            <div class="hero-stat"><small id="heroVarLabel">Variables (plan)</small><strong id="heroVar">0 €</strong></div>
+            <div class="hero-stat"><small id="heroSaveLabel">Ahorro previsto</small><strong id="heroSavings" class="save-pos">0 €</strong></div>
           </div>
           <div class="hero-bar-wrap"><div id="heroBar" class="hero-bar-fill" style="width: 0%"></div></div>
         </div>
@@ -577,16 +600,16 @@
           <button class="seg-btn" data-sub="fijos">📌 Fijos</button>
         </div>
 
-        <!-- SUBVIEW 1: TODO JUNTO (NOMINA = 100% REPARTIDO) -->
+        <!-- SUBVIEW 1: TODO JUNTO -->
         <div id="sub-todo">
           <div class="card">
             <div class="card-header">
               <div>
                 <h2 class="card-title">Reparto de tu Nómina</h2>
-                <p class="card-sub" id="todoSub">Tu nómina dividida en columnas</p>
+                <p class="card-sub" id="todoSub">Metas reservadas desde día 1 · lo que sobra va a Ahorro</p>
               </div>
               <div class="hdr-actions">
-                <button class="btn btn-soft btn-sm" id="addCatTodoBtn">+ Cat.</button>
+                <button class="btn btn-soft btn-sm" id="addColTodoBtn">+ Columna</button>
                 <button class="btn btn-soft btn-sm" id="editBudgetsTodoBtn">Metas</button>
               </div>
             </div>
@@ -595,20 +618,15 @@
             <div class="split-legend" id="salarySplitLegend"></div>
 
             <div class="col-scroll" id="todoChartScroll"></div>
-            <div class="chart-hint">Desliza hacia el costado · Toca cualquier columna para ver el detalle</div>
+            <div class="chart-hint">Desliza hacia el costado · Toca una columna para ver tickets o editarla</div>
           </div>
 
-          <div class="card" style="padding: 13px 15px;">
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <div>
-                <div style="font-size:11.5px; color:var(--muted); font-weight:600;">Plan de Ahorro (sobrante)</div>
-                <div style="font-size:16px; font-weight:800; color:var(--text);" id="todoPlannedSave">0,00 €</div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:11.5px; color:var(--muted); font-weight:600;">Ahorro Real hoy</div>
-                <div style="font-size:16px; font-weight:800; color:var(--emerald-600);" id="todoRealSave">0,00 €</div>
-              </div>
+          <div class="card close-month-row">
+            <div class="close-month-info">
+              <strong id="monthStateTitle">🔓 Mes abierto (metas reservadas)</strong>
+              <small id="monthStateSub">Las metas ya descuentan del ahorro. Cierra el mes al terminarlo para sumar lo no gastado.</small>
             </div>
+            <button class="btn btn-soft btn-sm" id="toggleMonthCloseBtn">Cerrar mes</button>
           </div>
         </div>
 
@@ -618,26 +636,26 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">Gastos Variables vs. Meta</h2>
-                <p class="card-sub">Zoom en variables — sin fijos ni ahorro</p>
+                <p class="card-sub">Solo categorías activas con meta o gasto</p>
               </div>
               <div class="hdr-actions">
-                <button class="btn btn-soft btn-sm" id="addCatVarBtn">+ Cat.</button>
+                <button class="btn btn-soft btn-sm" id="addColVarBtn">+ Columna</button>
                 <button class="btn btn-soft btn-sm" id="editBudgetsBtn">Metas</button>
               </div>
             </div>
 
             <div class="col-scroll" id="varChartScroll"></div>
-            <div class="chart-hint">Toca una columna para ver tickets o moverlos</div>
+            <div class="chart-hint">Toca una columna para ver tickets, cambiar meta o renombrar</div>
           </div>
 
           <div class="card" style="padding: 13px 15px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div>
-                <div style="font-size:12px; color:var(--muted); font-weight:600;">Total Variables del Mes</div>
+                <div style="font-size:12px; color:var(--muted); font-weight:600;">Gastado en Variables</div>
                 <div style="font-size:18px; font-weight:800;" id="varSummaryTotal">0,00 €</div>
               </div>
               <div style="text-align:right;">
-                <div style="font-size:12px; color:var(--muted); font-weight:600;">Budget Variables</div>
+                <div style="font-size:12px; color:var(--muted); font-weight:600;">Reservado (Metas / Real)</div>
                 <div style="font-size:15px; font-weight:700; color:var(--emerald-600);" id="varSummaryBudget">0,00 €</div>
               </div>
             </div>
@@ -653,8 +671,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title">Gastos Fijos Previstos</h2>
-                <p class="card-sub">Al marcar pagados se actualiza tu saldo tras pagos</p>
+                <h2 class="card-title">Gastos Fijos del Mes</h2>
+                <p class="card-sub">Toca ✕ si no se paga este mes · Toca el precio para editar</p>
               </div>
               <button class="btn btn-soft btn-sm" id="addFixedBtn">+ Fijo</button>
             </div>
@@ -696,17 +714,6 @@
 
       <!-- TAB 3: HISTORIAL -->
       <section id="tab-historial" class="tab-view">
-        <div id="extraToggleCard" class="toggle-card" style="display:none;">
-          <div>
-            <div id="extraToggleTitle" style="font-size:13.5px; font-weight:800;">Aislar gastos extraordinarios</div>
-            <div id="extraToggleSub" style="font-size:11.5px; color:var(--muted);">Evita que gastos puntuales distorsionen tu media</div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="isolateExtraToggle" checked />
-            <span class="slider"></span>
-          </label>
-        </div>
-
         <div class="kpi-grid">
           <div class="kpi-tile"><small>Media Gasto</small><strong id="histAvgSpend">0 €</strong></div>
           <div class="kpi-tile"><small>Ahorro Medio</small><strong class="green" id="histAvgSave">0 €</strong></div>
@@ -717,8 +724,12 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Evolución Mensual vs. Nómina</h2>
-              <p class="card-sub">Solo meses con actividad real · desliza para ver todos</p>
+              <p class="card-sub">Cuenta todo · gastos extraordinarios marcados en naranja</p>
             </div>
+          </div>
+          <div class="hchart-legend">
+            <span><i class="dot" style="background:#0B4537;"></i>Gasto habitual</span>
+            <span><i class="dot" style="background:#F59E0B;"></i>⚡ Extraordinario</span>
           </div>
           <div class="hchart-scroll" id="histChartScroll"></div>
         </div>
@@ -779,11 +790,11 @@
     const STORAGE_KEY = 'chavitos_app_state_v2';
 
     const BASE_VARIABLE_CATS = [
-      { id: 'supermercado', name: 'Súper', full: 'Supermercado', color: '#10B981', defaultBudget: 0 },
-      { id: 'trabajo', name: 'Trabajo', full: 'Comidas Trabajo', color: '#3B82F6', defaultBudget: 0 },
-      { id: 'ocio', name: 'Ocio', full: 'Ocio y Cenas', color: '#F59E0B', defaultBudget: 0 },
-      { id: 'extras', name: 'Extras', full: 'Hogar y Extras', color: '#8B5CF6', defaultBudget: 0 },
-      { id: 'transporte', name: 'Transp.', full: 'Transporte Extra', color: '#06B6D4', defaultBudget: 0 }
+      { id: 'supermercado', name: 'Súper', full: 'Supermercado', color: '#10B981', defaultBudget: 0, extraordinary: false },
+      { id: 'trabajo', name: 'Trabajo', full: 'Comidas Trabajo', color: '#3B82F6', defaultBudget: 0, extraordinary: false },
+      { id: 'ocio', name: 'Ocio', full: 'Ocio', color: '#F59E0B', defaultBudget: 0, extraordinary: false },
+      { id: 'extras', name: 'Hogar', full: 'Hogar', color: '#8B5CF6', defaultBudget: 0, extraordinary: false },
+      { id: 'transporte', name: 'Transp.', full: 'Transporte', color: '#06B6D4', defaultBudget: 0, extraordinary: false }
     ];
 
     const SYSTEM_CATS = [
@@ -793,8 +804,9 @@
     ];
 
     const CAT_COLORS = [
-      '#EC4899', '#14B8A6', '#F97316', '#6366F1',
-      '#84CC16', '#E11D48', '#0EA5E9', '#A855F7'
+      '#10B981', '#3B82F6', '#F59E0B', '#8B5CF6',
+      '#06B6D4', '#EC4899', '#14B8A6', '#F97316',
+      '#6366F1', '#E11D48'
     ];
 
     const MONTHS_ES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
@@ -810,13 +822,13 @@
         currentMonth: getCurrentYm(),
         defaultIncome: 0,
         targetSavings: 0,
-        bankBalance: null, // { amount: number, date: 'DD/MM/YYYY' }
+        bankBalance: null,
         defaultBudgets: { supermercado: 0, trabajo: 0, ocio: 0, extras: 0, transporte: 0 },
-        extraFilterLabel: 'Aislar gastos extraordinarios',
-        extraFilterSub: 'Evita que gastos puntuales distorsionen tu media',
-        customCategories: [], // global custom categories
+        categoryOverrides: {},
+        customCategories: [],
         rules: [],
         fixedTemplates: [],
+        fixedOverrides: [],
         months: {},
         historical: []
       };
@@ -827,12 +839,22 @@
       return y * 12 + (m - 1);
     }
 
+    function normalizeFixedBaseName(name) {
+      return String(name || '')
+        .replace(/\s*\(\d+\/\d+\)\s*$/, '')
+        .replace(/\s*\(.*?\)\s*$/, '')
+        .trim()
+        .toUpperCase();
+    }
+
     function buildFixedFromTemplates(ym) {
       const templates = Array.isArray(state.fixedTemplates) ? state.fixedTemplates : [];
+      const overrides = Array.isArray(state.fixedOverrides) ? state.fixedOverrides : [];
+      const idx = ymToIndex(ym);
+      const mNum = parseInt(ym.split('-')[1], 10);
+      let list = [];
+
       if (templates.length > 0) {
-        const idx = ymToIndex(ym);
-        const mNum = parseInt(ym.split('-')[1], 10);
-        const list = [];
         templates.forEach((tpl) => {
           if (tpl.startYm && idx < ymToIndex(tpl.startYm)) return;
           if (tpl.endYm && idx > ymToIndex(tpl.endYm)) return;
@@ -850,14 +872,27 @@
             name, amount: Number(tpl.amount || 0), paid: false, note
           });
         });
-        return list;
+      } else {
+        const prevYm = shiftMonth(ym, -1);
+        if (state.months[prevYm] && Array.isArray(state.months[prevYm].fixed)) {
+          list = state.months[prevYm].fixed.map((f) => ({
+            id: f.id, name: f.name, amount: Number(f.amount || 0), paid: false, note: f.note || ''
+          }));
+        }
       }
 
-      const prevYm = shiftMonth(ym, -1);
-      if (state.months[prevYm] && Array.isArray(state.months[prevYm].fixed)) {
-        return state.months[prevYm].fixed.map((f) => ({ ...f, paid: false }));
-      }
-      return [];
+      // Aplicar ajustes de precio por X meses o indefinidos guardados por el usuario
+      overrides.forEach((ov) => {
+        if (ov.startYm && idx < ymToIndex(ov.startYm)) return;
+        if (ov.endYm && idx > ymToIndex(ov.endYm)) return;
+        const match = list.find((f) => f.id === ov.id || (ov.baseName && normalizeFixedBaseName(f.name) === ov.baseName));
+        if (match) {
+          match.amount = Number(ov.amount);
+          if (ov.note !== undefined) match.note = ov.note;
+        }
+      });
+
+      return list;
     }
 
     let state = loadState();
@@ -882,12 +917,13 @@
       if (!s.months || typeof s.months !== 'object') s.months = {};
       if (!Array.isArray(s.rules)) s.rules = [];
       if (!Array.isArray(s.fixedTemplates)) s.fixedTemplates = [];
+      if (!Array.isArray(s.fixedOverrides)) s.fixedOverrides = [];
       if (!Array.isArray(s.historical)) s.historical = [];
       if (!Array.isArray(s.customCategories)) s.customCategories = [];
+      if (!s.categoryOverrides || typeof s.categoryOverrides !== 'object') s.categoryOverrides = {};
       if (!s.defaultBudgets || typeof s.defaultBudgets !== 'object') {
         s.defaultBudgets = { supermercado: 0, trabajo: 0, ocio: 0, extras: 0, transporte: 0 };
       }
-      // Si ya había transacciones importadas con saldo pero aún no existía bankBalance, recuperarlo automáticamente
       if (!s.bankBalance) {
         const latest = findLatestBalanceFromStoredTx(s);
         if (latest) s.bankBalance = latest;
@@ -896,16 +932,12 @@
     }
 
     function findLatestBalanceFromStoredTx(s) {
-      let best = null;
-      let bestKey = '';
+      let best = null, bestKey = '';
       Object.values(s.months || {}).forEach((m) => {
         (m.transactions || []).forEach((tx) => {
           if (typeof tx.balance === 'number' && !isNaN(tx.balance) && tx.date) {
             const k = dateToSortKey(tx.date);
-            if (k > bestKey) {
-              bestKey = k;
-              best = { amount: tx.balance, date: tx.date };
-            }
+            if (k > bestKey) { bestKey = k; best = { amount: tx.balance, date: tx.date }; }
           }
         });
       });
@@ -925,27 +957,44 @@
           budgets: { ...db },
           fixed: buildFixedFromTemplates(ym),
           customCategories: [],
-          transactions: []
+          transactions: [],
+          closed: false
         };
       }
-      if (!Array.isArray(state.months[ym].customCategories)) {
-        state.months[ym].customCategories = [];
-      }
+      if (!Array.isArray(state.months[ym].customCategories)) state.months[ym].customCategories = [];
+      if (typeof state.months[ym].closed !== 'boolean') state.months[ym].closed = false;
       return state.months[ym];
+    }
+
+    function makeShortName(full) {
+      const s = String(full || '').trim();
+      return s.length > 9 ? s.slice(0, 8).trim() + '.' : s;
     }
 
     function getVariableCatsForMonth(ym) {
       const mData = ensureMonth(ym);
+      const ovs = state.categoryOverrides || {};
       const seen = new Set();
-      const all = [
+      const rawAll = [
         ...BASE_VARIABLE_CATS,
         ...(state.customCategories || []),
         ...(mData.customCategories || [])
       ];
-      return all.filter((c) => {
+
+      return rawAll.filter((c) => {
         if (!c || !c.id || seen.has(c.id)) return false;
         seen.add(c.id);
         return true;
+      }).map((c) => {
+        const ov = ovs[c.id];
+        if (!ov) return { ...c, extraordinary: Boolean(c.extraordinary) };
+        return {
+          ...c,
+          name: ov.name || c.name,
+          full: ov.full || c.full,
+          color: ov.color || c.color,
+          extraordinary: typeof ov.extraordinary === 'boolean' ? ov.extraordinary : Boolean(c.extraordinary)
+        };
       });
     }
 
@@ -995,8 +1044,30 @@
 
       Object.keys(varTotals).forEach((k) => { varTotals[k] = Math.round(varTotals[k] * 100) / 100; });
 
-      const varTotal = Object.values(varTotals).reduce((a, b) => a + Math.max(0, b), 0) + unclassSpend;
-      const varBudgetTotal = varCats.reduce((a, c) => a + Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0), 0);
+      const isClosed = Boolean(mData.closed);
+      let varSpentTotal = 0;
+      let varBudgetTotal = 0;
+      let varReservedTotal = 0;
+      let pendingVarsTotal = 0;
+      let extraordinarySpent = 0;
+
+      varCats.forEach((c) => {
+        const spent = Math.max(0, varTotals[c.id] || 0);
+        const budget = Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0);
+        varSpentTotal += spent;
+        varBudgetTotal += budget;
+        if (c.extraordinary) extraordinarySpent += spent;
+
+        if (isClosed) {
+          varReservedTotal += spent;
+        } else {
+          varReservedTotal += Math.max(budget, spent);
+          pendingVarsTotal += Math.max(0, budget - spent);
+        }
+      });
+
+      varSpentTotal += unclassSpend;
+      varReservedTotal += unclassSpend;
 
       let fixedTotal = 0, fixedPaid = 0, fixedPending = 0;
       mData.fixed.forEach((f) => {
@@ -1006,20 +1077,23 @@
       });
 
       const income = Number(mData.income || 0);
-      const realSavings = income - (fixedTotal + Math.max(varTotal, 0));
+      const projectedSavings = income - (fixedTotal + varReservedTotal);
       const plannedSavings = Math.max(0, income - (fixedTotal + varBudgetTotal));
 
       return {
-        mData, varCats, varTotals,
+        mData, varCats, varTotals, isClosed,
         income: Math.round(income * 100) / 100,
-        varTotal: Math.round(varTotal * 100) / 100,
+        varTotal: Math.round(varSpentTotal * 100) / 100,
         varBudgetTotal: Math.round(varBudgetTotal * 100) / 100,
+        varReservedTotal: Math.round(varReservedTotal * 100) / 100,
+        pendingVarsTotal: Math.round(pendingVarsTotal * 100) / 100,
+        extraordinarySpent: Math.round(extraordinarySpent * 100) / 100,
         fixedTotal: Math.round(fixedTotal * 100) / 100,
         fixedPaid: Math.round(fixedPaid * 100) / 100,
         fixedPending: Math.round(fixedPending * 100) / 100,
         unclassCount,
         unclassSpend: Math.round(unclassSpend * 100) / 100,
-        realSavings: Math.round(realSavings * 100) / 100,
+        projectedSavings: Math.round(projectedSavings * 100) / 100,
         plannedSavings: Math.round(plannedSavings * 100) / 100
       };
     }
@@ -1085,18 +1159,19 @@
       renderHistorialTab();
     }
 
-    function buildColumnUnitHtml({ name, spent, budget, color, maxVal, badgeTxt, badgeClass, metaTxt, isSavings = false, isFijo = false, valOverride = null }) {
+    function buildColumnUnitHtml({ name, spent, budget, color, maxVal, badgeTxt, badgeClass, metaTxt, isSavings = false, isFijo = false, valOverride = null, extraordinary = false }) {
       const posVal = Math.max(0, spent);
       const over = !isSavings && !isFijo && spent > budget;
-      const barH = Math.max(2.5, (posVal / maxVal) * 100);
+      const barH = posVal > 0 ? Math.max(3, (posVal / maxVal) * 100) : 2;
       const metaH = budget > 0 ? Math.min(100, (budget / maxVal) * 100) : 0;
       const overH = over && spent > 0 ? ((spent - budget) / spent) * 100 : 0;
 
       const valText = valOverride !== null ? valOverride : `${Math.round(spent)}€`;
       const showTank = metaH > 0 && (!over || isSavings);
-      const valueInside = !over && barH >= 22 && spent >= 0;
-      const topBottom = (!over && showTank && metaH > barH && (metaH - barH) < 16) ? metaH : barH;
+      const valueInside = !over && barH >= 22 && spent > 0;
+      const topBottom = (!over && showTank && metaH > barH && (metaH - barH) < 18) ? metaH : barH;
       const topClass = (over || spent < 0) ? 'over' : (isSavings ? 'save' : '');
+      const displayName = extraordinary ? `⚡ ${name}` : name;
 
       return `
         <div class="col-plot">
@@ -1110,7 +1185,7 @@
           </div>
         </div>
         <div class="col-foot">
-          <div class="col-name">${escapeHtml(name)}</div>
+          <div class="col-name">${escapeHtml(displayName)}</div>
           <span class="vbar-badge ${badgeClass}">${escapeHtml(badgeTxt)}</span>
           <div class="col-meta">${escapeHtml(metaTxt)}</div>
         </div>
@@ -1118,17 +1193,24 @@
     }
 
     function renderBudgetTab(calc) {
-      const { mData, varCats, varTotals, income, varTotal, varBudgetTotal, fixedTotal, fixedPaid, fixedPending, unclassSpend, realSavings, plannedSavings } = calc;
+      const {
+        mData, varCats, varTotals, isClosed, income,
+        varTotal, varBudgetTotal, varReservedTotal, pendingVarsTotal,
+        fixedTotal, fixedPaid, fixedPending, unclassSpend,
+        projectedSavings, plannedSavings
+      } = calc;
 
-      // 1. HERO CARD (Saldo real + Tras pagar pendientes + Resumen mensual)
+      // 1. HERO CARD (Saldo real + Te quedaría tras pagar fijos pendientes y resto de metas variables)
       const balEl = document.getElementById('heroBankBalance');
       const dateEl = document.getElementById('heroBankDate');
       const afterValEl = document.getElementById('afterPayVal');
       const afterNoteEl = document.getElementById('afterPayNote');
 
+      const totalPendingOut = Math.round((fixedPending + pendingVarsTotal) * 100) / 100;
+
       if (state.bankBalance && typeof state.bankBalance.amount === 'number') {
         const curBal = state.bankBalance.amount;
-        const afterPay = Math.round((curBal - fixedPending) * 100) / 100;
+        const afterPay = Math.round((curBal - totalPendingOut) * 100) / 100;
         balEl.textContent = eur(curBal);
         balEl.classList.toggle('negative', curBal < 0);
         dateEl.textContent = state.bankBalance.date
@@ -1137,42 +1219,59 @@
 
         afterValEl.textContent = eur(afterPay);
         afterValEl.classList.toggle('negative', afterPay < 0);
-        afterNoteEl.textContent = fixedPending > 0
-          ? `Fijos pendientes del mes: -${eur(fixedPending)}`
-          : '✅ Todos los gastos fijos pagados';
+
+        if (totalPendingOut <= 0) {
+          afterNoteEl.textContent = isClosed ? '🔒 Mes cerrado · sin gastos pendientes' : '✅ Todo pagado este mes';
+        } else {
+          const parts = [];
+          if (fixedPending > 0) parts.push(`Fijos pend. -${eur(fixedPending, 0)}`);
+          if (pendingVarsTotal > 0) parts.push(`Vars rest. -${eur(pendingVarsTotal, 0)}`);
+          afterNoteEl.textContent = parts.join(' · ');
+        }
       } else {
         balEl.textContent = '0,00 €';
         balEl.classList.remove('negative');
         dateEl.textContent = 'Sube un PDF o toca aquí para poner tu saldo';
         afterValEl.textContent = '—';
         afterValEl.classList.remove('negative');
-        afterNoteEl.textContent = fixedPending > 0
-          ? `Fijos pendientes: ${eur(fixedPending)}`
+        afterNoteEl.textContent = totalPendingOut > 0
+          ? `Pendiente: Fijos ${eur(fixedPending, 0)} + Vars ${eur(pendingVarsTotal, 0)}`
           : 'Pon tu saldo en cuenta para calcularlo';
       }
 
       document.getElementById('heroIncome').textContent = eur(income);
       document.getElementById('heroFixed').textContent = eur(fixedTotal, 0);
-      document.getElementById('heroVar').textContent = eur(varTotal, 0);
+      document.getElementById('heroVarLabel').textContent = isClosed ? 'Variables (real)' : 'Variables (plan)';
+      document.getElementById('heroVar').textContent = eur(varReservedTotal, 0);
+      document.getElementById('heroSaveLabel').textContent = isClosed ? 'Ahorro final' : 'Ahorro previsto';
 
       const savEl = document.getElementById('heroSavings');
-      savEl.textContent = (realSavings >= 0 ? '+' : '') + eur(realSavings, 0);
-      savEl.className = realSavings >= 0 ? 'save-pos' : 'save-neg';
+      savEl.textContent = (projectedSavings >= 0 ? '+' : '') + eur(projectedSavings, 0);
+      savEl.className = projectedSavings >= 0 ? 'save-pos' : 'save-neg';
 
-      const pct = income > 0 ? Math.min(100, Math.round(((fixedTotal + varTotal) / income) * 100)) : 0;
+      const pct = income > 0 ? Math.min(100, Math.round(((fixedTotal + varReservedTotal) / income) * 100)) : 0;
       const bar = document.getElementById('heroBar');
       bar.style.width = pct + '%';
       bar.classList.toggle('danger', pct > 85);
 
-      // 2. VISTA TODO (Nómina = 100% dividido: Fijos + Variables + [Sin clas.] + Ahorro)
+      // Filtrar solo categorías activas (meta > 0 o gastado > 0) para no mostrar columnas en 0 €
+      const activeVarCats = varCats.filter((c) => {
+        const spent = Math.max(0, varTotals[c.id] || 0);
+        const budget = Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0);
+        return spent > 0 || budget > 0;
+      });
+
+      // 2. VISTA TODO (Nómina 100% dividida con metas reservadas desde día 1)
       document.getElementById('todoSub').textContent = income > 0
-        ? `${eur(income, 0)} repartidos · lo que sobra va a Ahorro`
+        ? (isClosed
+            ? `${eur(income, 0)} cerrados con gasto real`
+            : `${eur(income, 0)} repartidos · metas ya descontadas del ahorro`)
         : 'Configura tu nómina para ver el reparto completo';
 
-      const baseSum = Math.max(income, fixedTotal + varTotal, 1);
+      const baseSum = Math.max(income, fixedTotal + varReservedTotal, 1);
       const pFix = Math.round((fixedTotal / baseSum) * 100);
-      const pVar = Math.round((varTotal / baseSum) * 100);
-      const pSav = realSavings > 0 ? Math.max(0, 100 - pFix - pVar) : 0;
+      const pVar = Math.round((varReservedTotal / baseSum) * 100);
+      const pSav = projectedSavings > 0 ? Math.max(0, 100 - pFix - pVar) : 0;
 
       document.getElementById('salarySplitBar').innerHTML = `
         <div class="split-seg" style="width:${pFix}%; background:#0B4537;"></div>
@@ -1182,7 +1281,7 @@
       document.getElementById('salarySplitLegend').innerHTML = `
         <span><i class="dot" style="background:#0B4537;"></i>Fijos ${pFix}%</span>
         <span><i class="dot" style="background:#3B82F6;"></i>Variables ${pVar}%</span>
-        <span><i class="dot" style="background:${realSavings >= 0 ? '#10B981' : '#EF4444'};"></i>${realSavings >= 0 ? `Ahorro ${pSav}%` : 'Déficit'}</span>
+        <span><i class="dot" style="background:${projectedSavings >= 0 ? '#10B981' : '#EF4444'};"></i>${projectedSavings >= 0 ? `Ahorro ${pSav}%` : 'Déficit'}</span>
       `;
 
       const todoEl = document.getElementById('todoChartScroll');
@@ -1192,9 +1291,9 @@
         100,
         fixedTotal,
         plannedSavings,
-        Math.abs(realSavings),
+        Math.abs(projectedSavings),
         unclassSpend,
-        ...varCats.map((c) => Math.max(Math.max(0, varTotals[c.id] || 0), Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0)))
+        ...activeVarCats.map((c) => Math.max(Math.max(0, varTotals[c.id] || 0), Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0)))
       );
 
       // Columna 1: FIJOS
@@ -1215,15 +1314,13 @@
       });
       todoEl.appendChild(fijoUnit);
 
-      // Columnas 2..N: VARIABLES (incluyendo personalizadas como Regalos)
-      varCats.forEach((cat) => {
+      // Columnas VARIABLES activas
+      activeVarCats.forEach((cat) => {
         const spent = Math.max(0, varTotals[cat.id] || 0);
         const budget = Number(mData.budgets[cat.id] ?? cat.defaultBudget ?? 0);
         const over = spent > budget;
-        let badgeClass = 'ok', badgeTxt = '0€';
-        if (budget === 0 && spent === 0) { badgeClass = 'ok'; badgeTxt = '0€'; }
-        else if (over) { badgeClass = 'over'; badgeTxt = `+${Math.round(spent - budget)}€`; }
-        else { badgeClass = 'ok'; badgeTxt = `-${Math.round(budget - spent)}€`; }
+        const badgeClass = over ? 'over' : 'ok';
+        const badgeTxt = over ? `+${Math.round(spent - budget)}€` : `-${Math.round(budget - spent)}€`;
 
         const unit = document.createElement('div');
         unit.className = 'col-unit';
@@ -1236,12 +1333,13 @@
           maxVal: todoMax,
           badgeTxt,
           badgeClass,
-          metaTxt: `Meta ${Math.round(budget)}€`
+          metaTxt: `Meta ${Math.round(budget)}€`,
+          extraordinary: cat.extraordinary
         });
         todoEl.appendChild(unit);
       });
 
-      // Columna opcional: SIN CLASIFICAR (si hay gasto pendiente de clasificar)
+      // Columna SIN CLASIFICAR si hay gasto
       if (unclassSpend > 0) {
         const uUnit = document.createElement('div');
         uUnit.className = 'col-unit';
@@ -1260,18 +1358,20 @@
         todoEl.appendChild(uUnit);
       }
 
-      // Última columna: AHORRO REAL DINÁMICO (baja si te pasas en gastos)
+      // Última columna: AHORRO (descuenta metas reservadas desde día 1; si te pasas en gastos baja más)
       const savUnit = document.createElement('div');
       savUnit.className = 'col-unit';
-      savUnit.onclick = () => showToast(`Ahorro real: ${eur(realSavings)} · Planificado: ${eur(plannedSavings)}`);
-      const savDiff = Math.round(realSavings - plannedSavings);
-      const savBadgeTxt = realSavings < 0
+      savUnit.onclick = () => showToast(isClosed
+        ? `Ahorro final del mes: ${eur(projectedSavings)}`
+        : `Ahorro previsto: ${eur(projectedSavings)} (metas reservadas: ${eur(varReservedTotal)})`);
+      const savDiff = Math.round(projectedSavings - plannedSavings);
+      const savBadgeTxt = projectedSavings < 0
         ? 'Déficit'
-        : (savDiff >= 0 ? `+${savDiff}€` : `${savDiff}€`);
-      const savBadgeClass = realSavings < 0 ? 'over' : (savDiff >= 0 ? 'ok' : 'warn');
+        : (savDiff === 0 ? (income > 0 ? `${pSav}%` : 'Plan') : (savDiff > 0 ? `+${savDiff}€` : `${savDiff}€`));
+      const savBadgeClass = projectedSavings < 0 ? 'over' : (savDiff >= 0 ? 'ok' : 'warn');
       savUnit.innerHTML = buildColumnUnitHtml({
         name: 'Ahorro',
-        spent: realSavings,
+        spent: projectedSavings,
         budget: plannedSavings,
         color: '#059669',
         maxVal: todoMax,
@@ -1279,61 +1379,73 @@
         badgeClass: savBadgeClass,
         metaTxt: `Plan ${Math.round(plannedSavings)}€`,
         isSavings: true,
-        valOverride: `${realSavings >= 0 ? '' : ''}${Math.round(realSavings)}€`
+        valOverride: `${Math.round(projectedSavings)}€`
       });
       todoEl.appendChild(savUnit);
 
-      document.getElementById('todoPlannedSave').textContent = eur(plannedSavings);
-      const trEl = document.getElementById('todoRealSave');
-      trEl.textContent = (realSavings >= 0 ? '+' : '') + eur(realSavings);
-      trEl.style.color = realSavings >= 0 ? '#059669' : '#DC2626';
+      // Estado Abrir / Cerrar mes
+      const closeBtn = document.getElementById('toggleMonthCloseBtn');
+      if (isClosed) {
+        document.getElementById('monthStateTitle').textContent = '🔒 Mes cerrado (gasto real)';
+        document.getElementById('monthStateSub').textContent = 'El ahorro usa solo lo gastado real; lo que sobró de metas volvió al ahorro.';
+        closeBtn.textContent = 'Reabrir';
+      } else {
+        document.getElementById('monthStateTitle').textContent = '🔓 Mes abierto (metas reservadas)';
+        document.getElementById('monthStateSub').textContent = pendingVarsTotal > 0
+          ? `Quedan ${eur(pendingVarsTotal, 0)} de metas variables reservadas. Cierra el mes al terminarlo para liberar lo no gastado.`
+          : 'Tus metas ya están cubiertas. Cierra el mes al finalizarlo.';
+        closeBtn.textContent = 'Cerrar mes';
+      }
 
-      // 3. VISTA VARIABLES (Zoom solo en variables, con scroll horizontal si hay >5)
+      // 3. VISTA VARIABLES (solo categorías activas)
       const varEl = document.getElementById('varChartScroll');
       varEl.innerHTML = '';
-      varEl.classList.toggle('fit-5', varCats.length <= 5);
+      varEl.classList.toggle('fit-5', activeVarCats.length > 0 && activeVarCats.length <= 5);
 
-      const varMax = Math.max(
-        100,
-        ...varCats.map((c) => Math.max(Math.max(0, varTotals[c.id] || 0), Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0)))
-      );
+      if (activeVarCats.length === 0) {
+        varEl.innerHTML = `<div class="empty-state" style="width:100%;">No hay columnas variables activas este mes.<br>Pulsa <b>+ Columna</b> para añadir una categoría con meta.</div>`;
+      } else {
+        const varMax = Math.max(
+          100,
+          ...activeVarCats.map((c) => Math.max(Math.max(0, varTotals[c.id] || 0), Number(mData.budgets[c.id] ?? c.defaultBudget ?? 0)))
+        );
 
-      varCats.forEach((cat) => {
-        const spent = Math.max(0, varTotals[cat.id] || 0);
-        const budget = Number(mData.budgets[cat.id] ?? cat.defaultBudget ?? 0);
-        const over = spent > budget;
-        let badgeClass = 'ok', badgeTxt = '0€';
-        if (budget === 0 && spent === 0) { badgeClass = 'ok'; badgeTxt = '0€'; }
-        else if (over) { badgeClass = 'over'; badgeTxt = `+${Math.round(spent - budget)}€`; }
-        else { badgeClass = 'ok'; badgeTxt = `-${Math.round(budget - spent)}€`; }
+        activeVarCats.forEach((cat) => {
+          const spent = Math.max(0, varTotals[cat.id] || 0);
+          const budget = Number(mData.budgets[cat.id] ?? cat.defaultBudget ?? 0);
+          const over = spent > budget;
+          const badgeClass = over ? 'over' : 'ok';
+          const badgeTxt = over ? `+${Math.round(spent - budget)}€` : `-${Math.round(budget - spent)}€`;
 
-        const unit = document.createElement('div');
-        unit.className = 'col-unit';
-        unit.onclick = () => openCategoryModal(cat.id);
-        unit.innerHTML = buildColumnUnitHtml({
-          name: cat.name,
-          spent,
-          budget,
-          color: cat.color,
-          maxVal: varMax,
-          badgeTxt,
-          badgeClass,
-          metaTxt: `Meta ${Math.round(budget)}€`
+          const unit = document.createElement('div');
+          unit.className = 'col-unit';
+          unit.onclick = () => openCategoryModal(cat.id);
+          unit.innerHTML = buildColumnUnitHtml({
+            name: cat.name,
+            spent,
+            budget,
+            color: cat.color,
+            maxVal: varMax,
+            badgeTxt,
+            badgeClass,
+            metaTxt: `Meta ${Math.round(budget)}€`,
+            extraordinary: cat.extraordinary
+          });
+          varEl.appendChild(unit);
         });
-        varEl.appendChild(unit);
-      });
+      }
 
       document.getElementById('varSummaryTotal').textContent = eur(varTotal);
-      document.getElementById('varSummaryBudget').textContent = eur(varBudgetTotal);
+      document.getElementById('varSummaryBudget').textContent = eur(varReservedTotal);
 
-      // 4. VISTA FIJOS
+      // 4. VISTA FIJOS (con botón ✕ para quitar solo este mes + vinculación 🔗)
       document.getElementById('fixedPaidSum').textContent = eur(fixedPaid);
       document.getElementById('fixedPendingSum').textContent = eur(fixedPending);
 
       const fList = document.getElementById('fixedList');
       fList.innerHTML = '';
       if (mData.fixed.length === 0) {
-        fList.innerHTML = `<div class="empty-state">Aún no hay gastos fijos en este mes.<br>Añade uno con <b>+ Fijo</b> o importa tu respaldo JSON.</div>`;
+        fList.innerHTML = `<div class="empty-state">No hay gastos fijos en este mes.<br>Añade uno con <b>+ Fijo</b>.</div>`;
         return;
       }
 
@@ -1353,21 +1465,23 @@
             ${item.paid && linkLabel ? `<div class="fixed-link-tag" title="Cambiar movimiento vinculado">🔗 ${escapeHtml(linkLabel)}</div>` : ''}
           </div>
           <button class="fixed-amt">${eur(item.amount)}</button>
+          <button class="fixed-rm" title="Quitar solo de este mes" aria-label="Quitar solo de este mes">✕</button>
         `;
         row.querySelector('.chk-box').onclick = () => {
-          if (!item.paid) {
-            openLinkFixedPaymentModal(idx);
-          } else if (item.linkedTxId) {
-            openUnlinkFixedPaymentModal(idx);
-          } else {
-            item.paid = false;
-            saveState();
-            renderAll();
-          }
+          if (!item.paid) openLinkFixedPaymentModal(idx);
+          else if (item.linkedTxId) openUnlinkFixedPaymentModal(idx);
+          else { item.paid = false; saveState(); renderAll(); }
         };
         const linkTag = row.querySelector('.fixed-link-tag');
         if (linkTag) linkTag.onclick = () => openLinkFixedPaymentModal(idx);
         row.querySelector('.fixed-amt').onclick = () => openEditFixedModal(idx);
+        row.querySelector('.fixed-rm').onclick = () => {
+          const removedName = item.name;
+          mData.fixed.splice(idx, 1);
+          saveState();
+          renderAll();
+          showToast(`"${removedName}" quitado solo de ${formatMonthLabel(state.currentMonth)}`);
+        };
         fList.appendChild(row);
       });
     }
@@ -1389,12 +1503,11 @@
       const filterOpts = [
         { id: 'all', label: `Todos (${mData.transactions.length})` },
         ...(unclassCount > 0 ? [{ id: 'sin_clasificar', label: `⚠️ Sin clasificar (${unclassCount})`, warn: true }] : []),
-        ...varCats.map((c) => ({ id: c.id, label: c.full })),
+        ...varCats.map((c) => ({ id: c.id, label: (c.extraordinary ? '⚡ ' : '') + c.full })),
         { id: 'fijos', label: 'Fijos' },
         { id: 'ingresos', label: 'Ingresos' }
       ];
 
-      // Si el filtro activo era una categoría que no existe en este mes, resetear a 'all'
       if (!filterOpts.some((o) => o.id === activeTxFilter)) activeTxFilter = 'all';
 
       filterOpts.forEach((opt) => {
@@ -1424,7 +1537,7 @@
         card.className = 'tx-card' + (tx.category === 'sin_clasificar' ? ' unclassified' : '');
 
         const optionsHtml = allCats.map(
-          (c) => `<option value="${c.id}" ${tx.category === c.id ? 'selected' : ''}>${escapeHtml(c.full)}</option>`
+          (c) => `<option value="${c.id}" ${tx.category === c.id ? 'selected' : ''}>${escapeHtml((c.extraordinary ? '⚡ ' : '') + c.full)}</option>`
         ).join('');
         const showRule = pendingRulePrompt && pendingRulePrompt.txId === tx.id;
 
@@ -1487,10 +1600,8 @@
     }
 
     function renderHistorialTab() {
-      const hist = [...(state.historical || [])];
+      const hist = (state.historical || []).map((h) => ({ ...h }));
 
-      // Solo incluir meses de state.months que tengan ACTIVIDAD REAL (transacciones o fijos pagados)
-      // Nunca incluir meses futuros que solo fueron visitados para ver el plan
       Object.keys(state.months).sort().forEach((ym) => {
         if (hist.some((h) => h.ym === ym)) return;
         const c = calcMonthTotals(ym);
@@ -1498,13 +1609,21 @@
         if (!hasRealActivity) return;
 
         const b = { 'Vivienda y Fijos': c.fixedTotal };
+        const extraNames = [];
         c.varCats.forEach((cat) => {
           const val = Math.max(0, c.varTotals[cat.id] || 0);
-          if (val > 0) b[cat.full] = val;
+          if (val <= 0) return;
+          if (cat.extraordinary) {
+            extraNames.push(cat.full);
+            b[`⚡ ${cat.full}`] = val;
+          } else {
+            b[cat.full] = val;
+          }
         });
-        if (c.unclassSpend > 0) {
-          b['Sin clasificar'] = c.unclassSpend;
-        }
+        if (c.unclassSpend > 0) b['Sin clasificar'] = c.unclassSpend;
+
+        const extraSpend = Math.round(c.extraordinarySpent * 100) / 100;
+        const regularSpend = Math.round(Math.max(0, c.fixedTotal + c.varTotal - extraSpend) * 100) / 100;
 
         const [y, m] = ym.split('-').map(Number);
         hist.push({
@@ -1512,24 +1631,16 @@
           label: `${MONTHS_ES[m - 1]} ${String(y).slice(2)}`,
           title: `${MONTHS_FULL[m - 1]} ${y}`,
           income: c.income,
-          regularSpend: Math.round((c.fixedTotal + c.varTotal) * 100) / 100,
-          extraSpend: 0,
-          note: `${c.mData.transactions.length} movimientos registrados`,
+          regularSpend,
+          extraSpend,
+          extraName: extraNames.length > 0 ? `⚡ ${extraNames.join(' + ')}` : '',
+          note: `${c.mData.transactions.length} movs.${extraNames.length ? ` · ⚡ ${extraNames.join(', ')}` : ''}`,
           breakdown: b
         });
       });
 
       hist.sort((a, b) => a.ym.localeCompare(b.ym));
 
-      const hasExtra = hist.some((h) => Number(h.extraSpend || 0) > 0);
-      const toggleCard = document.getElementById('extraToggleCard');
-      toggleCard.style.display = hasExtra ? 'flex' : 'none';
-      if (hasExtra) {
-        document.getElementById('extraToggleTitle').textContent = state.extraFilterLabel || 'Aislar gastos extraordinarios';
-        document.getElementById('extraToggleSub').textContent = state.extraFilterSub || 'Evita distorsiones en tu media mensual';
-      }
-
-      const isolateExtra = hasExtra && document.getElementById('isolateExtraToggle').checked;
       const scrollEl = document.getElementById('histChartScroll');
       const distEl = document.getElementById('histDistribution');
       const cardsEl = document.getElementById('histMonthCards');
@@ -1544,7 +1655,8 @@
         return;
       }
 
-      const totals = hist.map((h) => isolateExtra ? h.regularSpend : h.regularSpend + Number(h.extraSpend || 0));
+      // Cuenta TODO (habitual + extraordinario) sin switch
+      const totals = hist.map((h) => Number(h.regularSpend || 0) + Number(h.extraSpend || 0));
       const avgSpend = totals.reduce((a, b) => a + b, 0) / hist.length;
       const avgIncome = hist.reduce((a, h) => a + Number(h.income || 0), 0) / hist.length;
       const avgSave = avgIncome - avgSpend;
@@ -1554,9 +1666,8 @@
       document.getElementById('histAvgSave').textContent = (avgSave >= 0 ? '+' : '') + eur(avgSave, 0);
       document.getElementById('histSaveRate').textContent = saveRate + '%';
 
-      // Unified scrollable track (bars + month labels inside ONE container -> zero overflow)
       const maxVal = Math.max(avgIncome || 100, ...totals) * 1.1;
-      const plotHeightPx = 153; // 175px - 22px padding-top
+      const plotHeightPx = 153;
       const salaryBottomPx = avgIncome > 0 ? Math.round((avgIncome / maxVal) * plotHeightPx) + 25 : null;
 
       scrollEl.innerHTML = '';
@@ -1572,20 +1683,21 @@
       }
 
       hist.forEach((h) => {
+        const reg = Number(h.regularSpend || 0);
         const ex = Number(h.extraSpend || 0);
-        const regH = (h.regularSpend / maxVal) * 100;
-        const exH = !isolateExtra && ex > 0 ? (ex / maxVal) * 100 : 0;
-        const shownVal = isolateExtra ? h.regularSpend : h.regularSpend + ex;
+        const total = reg + ex;
+        const regH = (reg / maxVal) * 100;
+        const exH = (ex / maxVal) * 100;
 
         const unit = document.createElement('div');
         unit.className = 'hcol-unit';
         unit.onclick = () => openMonthDetailModal(h);
         unit.innerHTML = `
           <div class="hcol-plot">
-            <div class="hbar-val">${Math.round(shownVal)}€</div>
+            <div class="hbar-val">${Math.round(total)}€</div>
             <div class="hbar-stack" style="height:${Math.min(100, Math.max(3, regH + exH))}%;">
-              <div class="hbar-reg" style="flex:${Math.max(1, h.regularSpend)};"></div>
-              ${exH > 0 ? `<div class="hbar-extra" style="flex:${ex};"></div>` : ''}
+              ${reg > 0 ? `<div class="hbar-reg" style="flex:${reg};"></div>` : ''}
+              ${ex > 0 ? `<div class="hbar-extra" style="flex:${ex};"></div>` : ''}
             </div>
           </div>
           <div class="hcol-lbl">${escapeHtml(h.label)}</div>
@@ -1594,39 +1706,47 @@
       });
 
       scrollEl.appendChild(track);
-      // Desplazar automáticamente hacia el mes más reciente si hay scroll
       requestAnimationFrame(() => { scrollEl.scrollLeft = scrollEl.scrollWidth; });
 
-      // Distribución acumulada
+      // Distribución acumulada (extraordinarios siempre en naranja)
       const agg = {};
+      const extraKeys = new Set();
+
       hist.forEach((h) => {
-        Object.entries(h.breakdown || {}).forEach(([k, v]) => { agg[k] = (agg[k] || 0) + Number(v || 0); });
-        if (!isolateExtra && Number(h.extraSpend || 0) > 0) {
-          const exName = h.extraName || 'Gastos Extraordinarios';
-          agg[exName] = (agg[exName] || 0) + Number(h.extraSpend);
+        let breakdownIncludesExtra = false;
+        Object.entries(h.breakdown || {}).forEach(([k, v]) => {
+          agg[k] = (agg[k] || 0) + Number(v || 0);
+          if (k.startsWith('⚡')) { extraKeys.add(k); breakdownIncludesExtra = true; }
+        });
+        if (Number(h.extraSpend || 0) > 0 && !breakdownIncludesExtra) {
+          const exLabel = h.extraName ? (h.extraName.startsWith('⚡') ? h.extraName : `⚡ ${h.extraName}`) : '⚡ Gastos Extraordinarios';
+          agg[exLabel] = (agg[exLabel] || 0) + Number(h.extraSpend);
+          extraKeys.add(exLabel);
         }
       });
 
       const distEntries = Object.entries(agg).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
       const grandTotal = distEntries.reduce((s, [, v]) => s + v, 0) || 1;
-      const palette = ['#062B23', '#10B981', '#3B82F6', '#F59E0B', '#8B5CF6', '#EC4899', '#06B6D4', '#14B8A6'];
+      const palette = ['#062B23', '#10B981', '#3B82F6', '#8B5CF6', '#EC4899', '#06B6D4', '#14B8A6'];
 
       distEl.innerHTML = distEntries.map(([name, val], i) => {
         const pct = Math.round((val / grandTotal) * 100);
+        const isEx = extraKeys.has(name);
+        const fillCol = isEx ? '#F59E0B' : palette[i % palette.length];
         return `
           <div class="dist-row">
             <div class="dist-head">
-              <span>${escapeHtml(name)}</span>
+              <span style="${isEx ? 'color:#B45309;' : ''}">${escapeHtml(name)}</span>
               <span>${eur(val, 0)} <span style="color:var(--muted); font-weight:600;">(${pct}%)</span></span>
             </div>
-            <div class="dist-track"><div class="dist-fill" style="width:${pct}%; background:${palette[i % palette.length]};"></div></div>
+            <div class="dist-track"><div class="dist-fill" style="width:${pct}%; background:${fillCol};"></div></div>
           </div>
         `;
       }).join('');
 
       cardsEl.innerHTML = '';
       [...hist].reverse().forEach((h) => {
-        const spent = isolateExtra ? h.regularSpend : h.regularSpend + Number(h.extraSpend || 0);
+        const spent = Number(h.regularSpend || 0) + Number(h.extraSpend || 0);
         const saved = Number(h.income || 0) - spent;
         const c = document.createElement('div');
         c.className = 'month-card';
@@ -1718,25 +1838,17 @@
 
         applyBalanceChecksum(parsed);
 
-        // Detectar el saldo más reciente del extracto para actualizar "En cuenta bancaria"
-        let detectedBal = null;
-        let newestDateKey = '';
+        let detectedBal = null, newestDateKey = '';
         parsed.forEach((tx) => {
           const dk = dateToSortKey(tx.date);
           if (dk > newestDateKey) {
             newestDateKey = dk;
-            if (typeof tx.balance === 'number' && !isNaN(tx.balance)) {
-              detectedBal = { amount: tx.balance, date: tx.date };
-            } else if (headerBalance !== null) {
-              detectedBal = { amount: headerBalance, date: tx.date };
-            }
+            if (typeof tx.balance === 'number' && !isNaN(tx.balance)) detectedBal = { amount: tx.balance, date: tx.date };
+            else if (headerBalance !== null) detectedBal = { amount: headerBalance, date: tx.date };
           }
         });
-        if (!detectedBal && headerBalance !== null) {
-          detectedBal = { amount: headerBalance, date: parsed[0].date };
-        }
+        if (!detectedBal && headerBalance !== null) detectedBal = { amount: headerBalance, date: parsed[0].date };
 
-        // Actualizar bankBalance si no existe o si este extracto es igual o más reciente
         let balUpdated = false;
         if (detectedBal) {
           const curKey = state.bankBalance && state.bankBalance.date ? dateToSortKey(state.bankBalance.date) : '';
@@ -1858,9 +1970,7 @@
 
           const res = await worker.recognize(canvas);
           const textLines = String(res.data.text || '').split(/\r?\n/);
-          if (p === 1 && headerBalance === null) {
-            headerBalance = extractHeaderBalance(textLines);
-          }
+          if (p === 1 && headerBalance === null) headerBalance = extractHeaderBalance(textLines);
           const fromBbox = parseStatementLines(reconstructRowsFromOcrWords(res.data));
           const fromText = parseStatementLines(textLines);
           allParsed.push(...(fromBbox.length >= fromText.length ? fromBbox : fromText));
@@ -1900,10 +2010,8 @@
       const buckets = [];
       valid.forEach((w) => {
         const b = buckets.find((row) => Math.abs(row.cy - w.cy) <= yTol);
-        if (b) {
-          b.items.push(w);
-          b.cy = (b.cy * (b.items.length - 1) + w.cy) / b.items.length;
-        } else buckets.push({ cy: w.cy, items: [w] });
+        if (b) { b.items.push(w); b.cy = (b.cy * (b.items.length - 1) + w.cy) / b.items.length; }
+        else buckets.push({ cy: w.cy, items: [w] });
       });
 
       return buckets.map((b) => {
@@ -2012,13 +2120,66 @@
     }
 
     // =========================================================
-    // MODALES (NUEVA CATEGORÍA, DETALLE, METAS, SALDO, FIJOS, AJUSTES)
+    // MODALES (+ COLUMNA, EDITAR CATEGORIA, FIJOS, VINCULAR, AJUSTES)
     // =========================================================
     function openModal(html) { document.getElementById('modalContent').innerHTML = html; document.getElementById('modalBackdrop').classList.add('open'); }
     function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
 
+    // Modal "+ Columna": activar una categoría existente en 0 € O crear una nueva
+    function openAddColumnModal() {
+      const calc = calcMonthTotals(state.currentMonth);
+      const hiddenCats = calc.varCats.filter((c) => {
+        const spent = Math.max(0, calc.varTotals[c.id] || 0);
+        const budget = Number(calc.mData.budgets[c.id] ?? c.defaultBudget ?? 0);
+        return spent === 0 && budget === 0;
+      });
+
+      openModal(`
+        <div class="modal-head"><h3>Añadir Columna</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+
+        ${hiddenCats.length > 0 ? `
+          <h4 style="margin:0 0 8px; font-size:13.5px; color:var(--muted);">Categorías existentes sin meta este mes</h4>
+          <div style="margin-bottom:14px;">
+            ${hiddenCats.map((c) => `
+              <div class="existing-cat-chip">
+                <div class="existing-cat-left">
+                  <span class="cat-dot" style="background:${c.color};"></span>
+                  <span class="existing-cat-name">${escapeHtml((c.extraordinary ? '⚡ ' : '') + c.full)}</span>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <input type="number" step="5" min="1" placeholder="€" id="actAmt_${c.id}" style="width:70px; padding:6px 8px; border-radius:9px; border:1px solid var(--border); font-weight:700; text-align:right;" />
+                  <button class="btn btn-emerald btn-sm" onclick="activateExistingCat('${c.id}')">Añadir</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;" />
+        ` : ''}
+
+        <h4 style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">O crear una categoría nueva</h4>
+        <button class="btn btn-primary btn-block" id="goNewCatBtn">+ Crear nueva categoría</button>
+      `);
+
+      document.getElementById('goNewCatBtn').onclick = openNewCategoryModal;
+    }
+
+    window.activateExistingCat = function(catId) {
+      const inp = document.getElementById('actAmt_' + catId);
+      const val = parseFloat(inp ? inp.value : '');
+      if (isNaN(val) || val <= 0) {
+        showToast('Pon una meta mayor a 0 € para mostrarla');
+        if (inp) inp.focus();
+        return;
+      }
+      ensureMonth(state.currentMonth).budgets[catId] = Math.round(val * 100) / 100;
+      saveState();
+      renderAll();
+      closeModal();
+      showToast('✅ Columna añadida a este mes');
+    };
+
     function openNewCategoryModal() {
-      let chosenColor = CAT_COLORS[0];
+      let chosenColor = CAT_COLORS[5];
       const mLabel = formatMonthLabel(state.currentMonth, true);
 
       openModal(`
@@ -2028,20 +2189,27 @@
           <input type="text" class="form-input" id="ncName" placeholder="Regalos" maxlength="26" />
         </div>
         <div class="form-group">
-          <label>Presupuesto / Meta mensual (€)</label>
-          <input type="number" step="5" class="form-input" id="ncBudget" placeholder="100" value="0" />
+          <label>Meta mensual (€)</label>
+          <input type="number" step="5" class="form-input" id="ncBudget" placeholder="100" value="50" />
         </div>
         <div class="form-group">
           <label>Color de la columna</label>
           <div class="color-row" id="ncColorRow">
-            ${CAT_COLORS.map((col, idx) => `<button type="button" class="color-swatch ${idx === 0 ? 'selected' : ''}" data-color="${col}" style="background:${col};"></button>`).join('')}
+            ${CAT_COLORS.map((col) => `<button type="button" class="color-swatch ${col === chosenColor ? 'selected' : ''}" data-color="${col}" style="background:${col};"></button>`).join('')}
           </div>
         </div>
         <label class="check-row">
           <input type="checkbox" id="ncMonthOnly" checked />
           <div>
             <strong>Solo para este mes (${mLabel})</strong>
-            <small>Márcalo para categorías puntuales como Regalos o un viaje. Desmárcalo para usarla en todos los meses.</small>
+            <small>Ideal para categorías puntuales como Regalos. Desmárcalo para todos los meses.</small>
+          </div>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="ncExtraordinary" />
+          <div>
+            <strong>⚡ Categoría extraordinaria (naranja en Historial)</strong>
+            <small>Se pintará en naranja en tus barras del Historial para señalar que fue un gasto puntual o raro.</small>
           </div>
         </label>
         <button class="btn btn-primary btn-block" id="saveNewCatBtn">Crear Categoría</button>
@@ -2058,28 +2226,22 @@
         const full = document.getElementById('ncName').value.trim();
         const budget = Math.max(0, parseFloat(document.getElementById('ncBudget').value) || 0);
         const monthOnly = document.getElementById('ncMonthOnly').checked;
+        const extraordinary = document.getElementById('ncExtraordinary').checked;
         if (!full) return showToast('Escribe un nombre para la categoría');
 
-        const shortName = full.length > 9 ? full.slice(0, 8).trim() + '.' : full;
+        const shortName = makeShortName(full);
         const id = 'cat_' + full.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString(36).slice(-4);
 
         const newCat = {
-          id,
-          name: shortName,
-          full,
-          color: chosenColor,
-          defaultBudget: budget,
-          custom: true,
-          scope: monthOnly ? 'month' : 'all'
+          id, name: shortName, full, color: chosenColor,
+          defaultBudget: budget, custom: true,
+          scope: monthOnly ? 'month' : 'all',
+          extraordinary
         };
 
         const mData = ensureMonth(state.currentMonth);
-        if (monthOnly) {
-          mData.customCategories.push(newCat);
-        } else {
-          state.customCategories.push(newCat);
-          state.defaultBudgets[id] = budget;
-        }
+        if (monthOnly) mData.customCategories.push(newCat);
+        else { state.customCategories.push(newCat); state.defaultBudgets[id] = budget; }
         mData.budgets[id] = budget;
 
         saveState();
@@ -2089,18 +2251,84 @@
       };
     }
 
+    // Editar CUALQUIER categoría (por defecto o personalizada): nombre, color y extraordinaria
+    function openEditCategoryModal(catId) {
+      const cat = getVariableCatsForMonth(state.currentMonth).find((c) => c.id === catId);
+      if (!cat) return;
+      let chosenColor = cat.color || CAT_COLORS[0];
+
+      openModal(`
+        <div class="modal-head"><h3>✏️ Editar Categoría</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" class="form-input" id="ecFull" value="${escapeHtml(cat.full)}" maxlength="28" />
+        </div>
+        <div class="form-group">
+          <label>Nombre corto en columna (opcional)</label>
+          <input type="text" class="form-input" id="ecShort" value="${escapeHtml(cat.name)}" maxlength="12" />
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <div class="color-row" id="ecColorRow">
+            ${CAT_COLORS.map((col) => `<button type="button" class="color-swatch ${col.toLowerCase() === chosenColor.toLowerCase() ? 'selected' : ''}" data-color="${col}" style="background:${col};"></button>`).join('')}
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="ecExtra" ${cat.extraordinary ? 'checked' : ''} />
+          <div>
+            <strong>⚡ Categoría extraordinaria (naranja en Historial)</strong>
+            <small>Marca sus gastos en naranja en las barras y desglose del Historial.</small>
+          </div>
+        </label>
+        <div style="display:grid; grid-template-columns:${cat.custom ? '1fr auto' : '1fr'}; gap:8px;">
+          <button class="btn btn-primary" id="saveEcBtn">Guardar cambios</button>
+          ${cat.custom ? `<button class="btn btn-danger" id="delEcBtn">🗑</button>` : ''}
+        </div>
+      `);
+
+      document.querySelectorAll('#ecColorRow .color-swatch').forEach((sw) => {
+        sw.onclick = () => {
+          chosenColor = sw.dataset.color;
+          document.querySelectorAll('#ecColorRow .color-swatch').forEach((x) => x.classList.toggle('selected', x === sw));
+        };
+      });
+
+      document.getElementById('saveEcBtn').onclick = () => {
+        const full = document.getElementById('ecFull').value.trim();
+        if (!full) return showToast('El nombre no puede estar vacío');
+        const shortVal = document.getElementById('ecShort').value.trim() || makeShortName(full);
+        const extraordinary = document.getElementById('ecExtra').checked;
+
+        if (!state.categoryOverrides) state.categoryOverrides = {};
+        state.categoryOverrides[catId] = { name: shortVal, full, color: chosenColor, extraordinary };
+
+        // Actualizar también si es personalizada
+        const gCustom = (state.customCategories || []).find((c) => c.id === catId);
+        if (gCustom) { gCustom.name = shortVal; gCustom.full = full; gCustom.color = chosenColor; gCustom.extraordinary = extraordinary; }
+        Object.values(state.months).forEach((m) => {
+          const mCustom = (m.customCategories || []).find((c) => c.id === catId);
+          if (mCustom) { mCustom.name = shortVal; mCustom.full = full; mCustom.color = chosenColor; mCustom.extraordinary = extraordinary; }
+        });
+
+        saveState();
+        renderAll();
+        closeModal();
+        showToast(`✅ "${full}" actualizada`);
+      };
+
+      const delBtn = document.getElementById('delEcBtn');
+      if (delBtn) delBtn.onclick = () => deleteCustomCategory(catId);
+    }
+
     function deleteCustomCategory(catId) {
       if (!confirm('¿Eliminar esta categoría? Sus movimientos pasarán a "Sin clasificar".')) return;
       state.customCategories = (state.customCategories || []).filter((c) => c.id !== catId);
+      if (state.categoryOverrides) delete state.categoryOverrides[catId];
       delete state.defaultBudgets[catId];
       Object.values(state.months).forEach((m) => {
-        if (Array.isArray(m.customCategories)) {
-          m.customCategories = m.customCategories.filter((c) => c.id !== catId);
-        }
+        if (Array.isArray(m.customCategories)) m.customCategories = m.customCategories.filter((c) => c.id !== catId);
         if (m.budgets) delete m.budgets[catId];
-        (m.transactions || []).forEach((tx) => {
-          if (tx.category === catId) tx.category = 'sin_clasificar';
-        });
+        (m.transactions || []).forEach((tx) => { if (tx.category === catId) tx.category = 'sin_clasificar'; });
       });
       state.rules = state.rules.filter((r) => r.category !== catId);
       saveState();
@@ -2119,14 +2347,15 @@
       const txs = mData.transactions.filter((t) => t.category === catId);
       const spent = txs.reduce((s, t) => s + -t.amount, 0);
       const budget = Number(mData.budgets[catId] ?? cat.defaultBudget ?? 0);
-      const scopeTag = cat.custom ? (cat.scope === 'month' ? ' · solo este mes' : ' · fija todos los meses') : '';
 
       openModal(`
         <div class="modal-head">
-          <h3>${escapeHtml(cat.full)}</h3>
-          <button class="close-btn" onclick="closeModal()">✕</button>
+          <h3>${escapeHtml((cat.extraordinary ? '⚡ ' : '') + cat.full)}</h3>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn btn-soft btn-sm" id="catEditMetaBtn">✏️ Editar</button>
+            <button class="close-btn" onclick="closeModal()">✕</button>
+          </div>
         </div>
-        ${scopeTag ? `<div style="font-size:11.5px; color:var(--muted); margin:-8px 0 12px;">Categoría personalizada${scopeTag}</div>` : ''}
         <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-soft); padding:12px; border-radius:13px; margin-bottom:14px;">
           <div><div style="font-size:11.5px; color:var(--muted);">Gastado neto</div><div style="font-size:19px; font-weight:800;">${eur(spent)}</div></div>
           <div style="text-align:right;"><div style="font-size:11.5px; color:var(--muted);">Meta mensual (€)</div>
@@ -2134,7 +2363,7 @@
           </div>
         </div>
         <div>
-          ${txs.length === 0 ? '<div class="empty-state">Sin movimientos en esta categoría</div>' : txs.map((tx) => `
+          ${txs.length === 0 ? '<div class="empty-state">Sin movimientos en esta categoría.<br>Pon meta en 0 € si quieres ocultar esta columna.</div>' : txs.map((tx) => `
             <div class="tx-card" style="margin-bottom:8px;">
               <div class="tx-top">
                 <div><div class="tx-merchant">${escapeHtml(tx.merchant)}</div><div class="tx-date">${tx.date}</div></div>
@@ -2142,20 +2371,17 @@
               </div>
               <div class="tx-controls">
                 <select class="tx-select" onchange="moveTxFromModal('${tx.id}', this.value, '${catId}')">
-                  ${allCats.map((c) => `<option value="${c.id}" ${c.id === tx.category ? 'selected' : ''}>${escapeHtml(c.full)}</option>`).join('')}
+                  ${allCats.map((c) => `<option value="${c.id}" ${c.id === tx.category ? 'selected' : ''}>${escapeHtml((c.extraordinary ? '⚡ ' : '') + c.full)}</option>`).join('')}
                 </select>
               </div>
             </div>
           `).join('')}
         </div>
-        <div style="display:grid; grid-template-columns:${cat.custom ? '1fr auto' : '1fr'}; gap:8px; margin-top:10px;">
-          <button class="btn btn-primary" onclick="saveCatMeta('${catId}')">Guardar Meta</button>
-          ${cat.custom ? `<button class="btn btn-danger" onclick="deleteCustomCat('${catId}')">🗑</button>` : ''}
-        </div>
+        <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="saveCatMeta('${catId}')">Guardar Meta</button>
       `);
-    }
 
-    window.deleteCustomCat = deleteCustomCategory;
+      document.getElementById('catEditMetaBtn').onclick = () => openEditCategoryModal(catId);
+    }
 
     window.moveTxFromModal = function(txId, newCat, fromCat) {
       const mData = ensureMonth(state.currentMonth);
@@ -2167,7 +2393,8 @@
       const val = parseFloat(document.getElementById('catMetaInput').value);
       if (!isNaN(val) && val >= 0) {
         ensureMonth(state.currentMonth).budgets[catId] = val;
-        saveState(); renderAll(); closeModal(); showToast('Meta actualizada');
+        saveState(); renderAll(); closeModal();
+        showToast(val === 0 ? 'Meta puesta a 0 €' : 'Meta actualizada');
       }
     };
 
@@ -2176,15 +2403,16 @@
       const varCats = getVariableCatsForMonth(state.currentMonth);
       openModal(`
         <div class="modal-head"><h3>Metas — ${formatMonthLabel(state.currentMonth)}</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <p style="margin:-4px 0 12px; font-size:12px; color:var(--muted);">Las categorías con 0 € y sin gastos no aparecen como columna.</p>
         ${varCats.map((c) => `
           <div class="form-group">
-            <label>${escapeHtml(c.full)}${c.custom && c.scope === 'month' ? ' (solo este mes)' : ''} (€)</label>
+            <label>${escapeHtml((c.extraordinary ? '⚡ ' : '') + c.full)} (€)</label>
             <input type="number" step="5" class="form-input" id="meta_${c.id}" value="${mData.budgets[c.id] ?? c.defaultBudget ?? 0}" />
           </div>
         `).join('')}
         <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
           <button class="btn btn-primary" id="saveAllMetasBtn">Guardar Metas</button>
-          <button class="btn btn-soft" id="openNewCatFromMetas">+ Categoría</button>
+          <button class="btn btn-soft" id="openNewCatFromMetas">+ Nueva</button>
         </div>
       `);
       document.getElementById('saveAllMetasBtn').onclick = () => {
@@ -2205,7 +2433,7 @@
 
       openModal(`
         <div class="modal-head"><h3>Saldo en Cuenta Bancaria</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
-        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Este saldo se actualiza solo cada vez que subes un PDF bancario, pero también puedes ajustarlo a mano aquí.</p>
+        <p style="margin:0 0 12px; font-size:12.5px; color:var(--muted);">Se actualiza solo al subir un PDF, pero también puedes ajustarlo aquí.</p>
         <div class="form-group">
           <label>Dinero disponible hoy en cuenta (€)</label>
           <input type="number" step="0.01" class="form-input" id="ebAmt" value="${curAmt}" placeholder="2200.43" />
@@ -2224,6 +2452,7 @@
       };
     }
 
+    // --- VINCULACIÓN DE FIJOS ---
     function scoreFixedTxMatch(fixedItem, tx) {
       let score = 0;
       const fAmt = Number(fixedItem.amount || 0);
@@ -2263,21 +2492,20 @@
           <button class="close-btn" onclick="closeModal()">✕</button>
         </div>
         <p style="margin:-4px 0 12px; font-size:12.5px; color:var(--muted); line-height:1.4;">
-          Elige el cargo de <b>${escapeHtml(item.name)}</b> (${eur(item.amount)}). Si estaba en otra categoría, se moverá automáticamente a <b>Fijos</b> para no duplicar gastos.
+          Elige el cargo de <b>${escapeHtml(item.name)}</b> (${eur(item.amount)}). Si estaba en otra categoría, pasará automáticamente a <b>Fijos</b>.
         </p>
 
         <label class="check-row" style="margin-bottom:10px; padding:8px 11px;">
           <input type="checkbox" id="linkSyncAmt" checked />
           <div>
             <strong>Actualizar importe fijo al real del movimiento</strong>
-            <small>Ajusta ${eur(item.amount)} al importe exacto que aparece en el extracto.</small>
+            <small>Ajusta ${eur(item.amount)} al importe exacto del extracto.</small>
           </div>
         </label>
 
         ${expenseTxs.length > 0 ? `<input type="search" class="search-input" id="linkTxSearch" placeholder="Buscar movimiento (fecha, comercio, importe)..." style="margin-bottom:10px;" />` : ''}
 
         <div class="link-tx-list" id="linkTxList"></div>
-
         <button class="btn btn-soft btn-block" id="markPaidNoLinkBtn">✓ Marcar pagado sin vincular movimiento</button>
       `);
 
@@ -2286,11 +2514,7 @@
         const container = document.getElementById('linkTxList');
         const list = expenseTxs.filter(({ tx }) => {
           if (!q) return true;
-          return (
-            tx.merchant.toLowerCase().includes(q) ||
-            tx.date.toLowerCase().includes(q) ||
-            String(Math.abs(tx.amount)).includes(q.replace(',', '.'))
-          );
+          return tx.merchant.toLowerCase().includes(q) || tx.date.toLowerCase().includes(q) || String(Math.abs(tx.amount)).includes(q.replace(',', '.'));
         });
 
         if (list.length === 0) {
@@ -2321,10 +2545,7 @@
           btn.onclick = () => {
             const syncAmt = document.getElementById('linkSyncAmt').checked;
             const prevCat = tx.category;
-            if (prevCat !== 'fijos') {
-              tx.prevCategory = prevCat;
-              tx.category = 'fijos';
-            }
+            if (prevCat !== 'fijos') { tx.prevCategory = prevCat; tx.category = 'fijos'; }
             if (syncAmt) {
               if (typeof item.prevAmount !== 'number') item.prevAmount = item.amount;
               item.amount = Math.round(Math.abs(tx.amount) * 100) / 100;
@@ -2332,12 +2553,8 @@
             item.paid = true;
             item.linkedTxId = tx.id;
             item.linkedTxLabel = `${tx.merchant} (${tx.date})`;
-            saveState();
-            renderAll();
-            closeModal();
-            showToast(prevCat !== 'fijos'
-              ? `✅ Pagado · "${tx.merchant}" movido a Fijos`
-              : `✅ Pagado y vinculado a "${tx.merchant}"`);
+            saveState(); renderAll(); closeModal();
+            showToast(prevCat !== 'fijos' ? `✅ Pagado · "${tx.merchant}" movido a Fijos` : `✅ Pagado y vinculado`);
           };
           container.appendChild(btn);
         });
@@ -2348,13 +2565,8 @@
       if (searchEl) searchEl.oninput = (e) => renderCandidates(e.target.value);
 
       document.getElementById('markPaidNoLinkBtn').onclick = () => {
-        item.paid = true;
-        delete item.linkedTxId;
-        delete item.linkedTxLabel;
-        saveState();
-        renderAll();
-        closeModal();
-        showToast('✅ Marcado como pagado');
+        item.paid = true; delete item.linkedTxId; delete item.linkedTxLabel;
+        saveState(); renderAll(); closeModal(); showToast('✅ Marcado como pagado');
       };
     }
 
@@ -2365,19 +2577,16 @@
       const linkedTx = item.linkedTxId ? mData.transactions.find((t) => t.id === item.linkedTxId) : null;
 
       openModal(`
-        <div class="modal-head">
-          <h3>${escapeHtml(item.name)}</h3>
-          <button class="close-btn" onclick="closeModal()">✕</button>
-        </div>
+        <div class="modal-head"><h3>${escapeHtml(item.name)}</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
-          Está marcado como pagado y vinculado a <b>${escapeHtml(linkedTx ? `${linkedTx.merchant} (${linkedTx.date})` : (item.linkedTxLabel || 'un movimiento'))}</b>.
+          Vinculado a <b>${escapeHtml(linkedTx ? `${linkedTx.merchant} (${linkedTx.date})` : (item.linkedTxLabel || 'un movimiento'))}</b>.
         </p>
         ${linkedTx ? `
           <label class="check-row" style="margin-bottom:12px;">
             <input type="checkbox" id="restorePrevCatChk" checked />
             <div>
-              <strong>Devolver movimiento a "${escapeHtml(linkedTx.prevCategory && linkedTx.prevCategory !== 'fijos' ? linkedTx.prevCategory : 'Sin clasificar')}"</strong>
-              <small>Al desmarcar este fijo, el movimiento vuelve a estar disponible para reclasificar.</small>
+              <strong>Devolver movimiento a su categoría anterior</strong>
+              <small>Volverá a estar disponible para reclasificar.</small>
             </div>
           </label>
         ` : ''}
@@ -2393,44 +2602,112 @@
         if (linkedTx && restoreChk && restoreChk.checked) {
           linkedTx.category = (linkedTx.prevCategory && linkedTx.prevCategory !== 'fijos') ? linkedTx.prevCategory : 'sin_clasificar';
         }
-        if (typeof item.prevAmount === 'number') {
-          item.amount = item.prevAmount;
-          delete item.prevAmount;
-        }
-        item.paid = false;
-        delete item.linkedTxId;
-        delete item.linkedTxLabel;
-        saveState();
-        renderAll();
-        closeModal();
-        showToast('Marcado como pendiente');
+        if (typeof item.prevAmount === 'number') { item.amount = item.prevAmount; delete item.prevAmount; }
+        item.paid = false; delete item.linkedTxId; delete item.linkedTxLabel;
+        saveState(); renderAll(); closeModal(); showToast('Marcado como pendiente');
       };
     }
 
+    // Editar Fijo con opción "¿Por cuántos meses aplicar este cambio?"
     function openEditFixedModal(idx) {
-      const mData = ensureMonth(state.currentMonth);
+      const ym = state.currentMonth;
+      const mData = ensureMonth(ym);
       const item = mData.fixed[idx];
       openModal(`
         <div class="modal-head"><h3>Editar Gasto Fijo</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
         <div class="form-group"><label>Nombre</label><input type="text" class="form-input" id="efName" value="${escapeHtml(item.name)}" /></div>
         <div class="form-group"><label>Importe (€)</label><input type="number" step="0.01" class="form-input" id="efAmt" value="${item.amount}" /></div>
         <div class="form-group"><label>Nota</label><input type="text" class="form-input" id="efNote" value="${escapeHtml(item.note || '')}" /></div>
+
+        <div class="form-group">
+          <label>¿Por cuántos meses aplicar este precio?</label>
+          <select class="form-input" id="efScope">
+            <option value="one">Solo este mes (${formatMonthLabel(ym)})</option>
+            <option value="n">Durante varios meses...</option>
+            <option value="all">Este mes y todos los siguientes</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="efMonthsWrap" style="display:none;">
+          <label>Cantidad de meses (incluyendo ${formatMonthLabel(ym)})</label>
+          <input type="number" min="2" max="60" class="form-input" id="efMonthsCount" value="6" />
+        </div>
+
         <button class="btn btn-soft btn-block btn-sm" style="margin-bottom:10px;" id="efLinkBtn">
           ${item.linkedTxId ? '🔗 Cambiar movimiento vinculado' : '🔗 Vincular a un movimiento del extracto'}
         </button>
         <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
           <button class="btn btn-primary" id="saveEfBtn">Guardar</button>
-          <button class="btn btn-danger" id="delEfBtn">Eliminar</button>
+          <button class="btn btn-danger" id="delEfBtn">Quitar mes</button>
         </div>
       `);
+
+      const scopeSel = document.getElementById('efScope');
+      const monthsWrap = document.getElementById('efMonthsWrap');
+      scopeSel.onchange = () => { monthsWrap.style.display = scopeSel.value === 'n' ? 'block' : 'none'; };
+
       document.getElementById('efLinkBtn').onclick = () => openLinkFixedPaymentModal(idx);
       document.getElementById('saveEfBtn').onclick = () => {
-        item.name = document.getElementById('efName').value.trim() || item.name;
-        item.amount = Math.max(0, parseFloat(document.getElementById('efAmt').value) || 0);
-        item.note = document.getElementById('efNote').value.trim();
+        const newName = document.getElementById('efName').value.trim() || item.name;
+        const newAmt = Math.round(Math.max(0, parseFloat(document.getElementById('efAmt').value) || 0) * 100) / 100;
+        const newNote = document.getElementById('efNote').value.trim();
+        const scope = scopeSel.value;
+        const baseName = normalizeFixedBaseName(item.name);
+
+        // Actualizar mes actual
+        item.name = newName;
+        item.amount = newAmt;
+        item.note = newNote;
+
+        if (scope === 'n') {
+          const count = Math.max(2, Math.min(60, parseInt(document.getElementById('efMonthsCount').value, 10) || 2));
+          const endYm = shiftMonth(ym, count - 1);
+
+          if (!Array.isArray(state.fixedOverrides)) state.fixedOverrides = [];
+          state.fixedOverrides.push({
+            id: item.id, baseName, amount: newAmt, note: newNote, startYm: ym, endYm
+          });
+
+          // Actualizar meses futuros ya creados dentro del rango
+          for (let k = 1; k < count; k++) {
+            const fYm = shiftMonth(ym, k);
+            if (state.months[fYm] && Array.isArray(state.months[fYm].fixed)) {
+              const target = state.months[fYm].fixed.find((f) => f.id === item.id || normalizeFixedBaseName(f.name) === baseName);
+              if (target) { target.amount = newAmt; target.note = newNote; }
+            }
+          }
+          showToast(`✅ Precio actualizado por ${count} meses (hasta ${formatMonthLabel(endYm)})`);
+        } else if (scope === 'all') {
+          if (!Array.isArray(state.fixedOverrides)) state.fixedOverrides = [];
+          state.fixedOverrides.push({
+            id: item.id, baseName, amount: newAmt, note: newNote, startYm: ym, endYm: null
+          });
+
+          // Actualizar plantilla si existe
+          const tpl = (state.fixedTemplates || []).find((t) => t.id === item.id || normalizeFixedBaseName(t.name) === baseName);
+          if (tpl) { tpl.amount = newAmt; if (newNote) tpl.note = newNote; }
+
+          // Actualizar todos los meses futuros ya creados
+          const curIdx = ymToIndex(ym);
+          Object.keys(state.months).forEach((mKey) => {
+            if (ymToIndex(mKey) <= curIdx) return;
+            const target = (state.months[mKey].fixed || []).find((f) => f.id === item.id || normalizeFixedBaseName(f.name) === baseName);
+            if (target) { target.amount = newAmt; target.note = newNote; }
+          });
+          showToast(`✅ Precio actualizado desde ${formatMonthLabel(ym)} en adelante`);
+        } else {
+          showToast('Gasto fijo actualizado solo este mes');
+        }
+
         saveState(); renderAll(); closeModal();
       };
-      document.getElementById('delEfBtn').onclick = () => { mData.fixed.splice(idx, 1); saveState(); renderAll(); closeModal(); };
+
+      document.getElementById('delEfBtn').onclick = () => {
+        const nm = item.name;
+        mData.fixed.splice(idx, 1);
+        saveState(); renderAll(); closeModal();
+        showToast(`"${nm}" quitado solo de ${formatMonthLabel(ym)}`);
+      };
     }
 
     function openAddFixedModal() {
@@ -2440,14 +2717,39 @@
         <div class="form-group"><label>Concepto</label><input type="text" class="form-input" id="nfName" placeholder="Ej: Alquiler, Internet, Gimnasio..." /></div>
         <div class="form-group"><label>Importe (€)</label><input type="number" step="0.01" class="form-input" id="nfAmt" placeholder="0.00" /></div>
         <div class="form-group"><label>Nota opcional</label><input type="text" class="form-input" id="nfNote" placeholder="Ej: Día 1" /></div>
-        <button class="btn btn-primary btn-block" id="saveNfBtn">Añadir a ${formatMonthLabel(state.currentMonth)}</button>
+        <label class="check-row">
+          <input type="checkbox" id="nfAllFuture" />
+          <div>
+            <strong>Repetir también en los próximos meses</strong>
+            <small>Si lo dejas desmarcado, se añade solo a ${formatMonthLabel(state.currentMonth)}.</small>
+          </div>
+        </label>
+        <button class="btn btn-primary btn-block" id="saveNfBtn">Añadir Gasto Fijo</button>
       `);
       document.getElementById('saveNfBtn').onclick = () => {
         const name = document.getElementById('nfName').value.trim();
         const amount = parseFloat(document.getElementById('nfAmt').value);
+        const note = document.getElementById('nfNote').value.trim();
+        const allFuture = document.getElementById('nfAllFuture').checked;
         if (!name || isNaN(amount)) return showToast('Completa concepto e importe');
-        mData.fixed.push({ id: 'fx_' + Date.now(), name, amount: Math.abs(amount), paid: false, note: document.getElementById('nfNote').value.trim() });
-        saveState(); renderAll(); closeModal(); showToast('Gasto fijo añadido');
+
+        const id = 'fx_' + Date.now();
+        const absAmt = Math.round(Math.abs(amount) * 100) / 100;
+        mData.fixed.push({ id, name, amount: absAmt, paid: false, note });
+
+        if (allFuture) {
+          if (!Array.isArray(state.fixedTemplates)) state.fixedTemplates = [];
+          state.fixedTemplates.push({ id, name, amount: absAmt, startYm: state.currentMonth, note });
+          const curIdx = ymToIndex(state.currentMonth);
+          Object.keys(state.months).forEach((mKey) => {
+            if (ymToIndex(mKey) > curIdx) {
+              state.months[mKey].fixed.push({ id, name, amount: absAmt, paid: false, note });
+            }
+          });
+        }
+
+        saveState(); renderAll(); closeModal();
+        showToast(allFuture ? 'Gasto fijo añadido para este mes y futuros' : 'Gasto fijo añadido');
       };
     }
 
@@ -2464,7 +2766,7 @@
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="form-group"><label>Fecha</label><input type="text" class="form-input" id="ntDate" value="${today}/${m}/${y}" /></div>
-          <div class="form-group"><label>Categoría</label><select class="form-input" id="ntCat">${allCats.map((c) => `<option value="${c.id}">${escapeHtml(c.full)}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Categoría</label><select class="form-input" id="ntCat">${allCats.map((c) => `<option value="${c.id}">${escapeHtml((c.extraordinary ? '⚡ ' : '') + c.full)}</option>`).join('')}</select></div>
         </div>
         <button class="btn btn-primary btn-block" id="saveNtBtn">Guardar Movimiento</button>
       `);
@@ -2486,11 +2788,11 @@
         <div class="modal-head"><h3>${escapeHtml(h.title)}</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">${escapeHtml(h.note || '')}</p>
         <div class="pill-row">
-          <div class="stat-pill"><small>Gasto Base</small><strong>${eur(h.regularSpend)}</strong></div>
-          ${Number(h.extraSpend || 0) > 0 ? `<div class="stat-pill pending"><small>${escapeHtml(h.extraName || 'Extra')}</small><strong>${eur(h.extraSpend)}</strong></div>` : ''}
+          <div class="stat-pill"><small>Gasto Habitual</small><strong>${eur(h.regularSpend)}</strong></div>
+          ${Number(h.extraSpend || 0) > 0 ? `<div class="stat-pill pending"><small>${escapeHtml(h.extraName || '⚡ Extraordinario')}</small><strong>${eur(h.extraSpend)}</strong></div>` : ''}
         </div>
         <div style="margin:12px 0;">
-          ${rows.map(([k, v]) => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px;"><span>${escapeHtml(k)}</span><strong>${eur(v)}</strong></div>`).join('')}
+          ${rows.map(([k, v]) => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px;"><span style="${k.startsWith('⚡') ? 'color:#B45309; font-weight:700;' : ''}">${escapeHtml(k)}</span><strong>${eur(v)}</strong></div>`).join('')}
         </div>
         <button class="btn btn-primary btn-block" onclick="jumpToMonth('${h.ym}')">Abrir ${escapeHtml(h.title)} en Budget</button>
       `);
@@ -2499,6 +2801,7 @@
     window.jumpToMonth = function(ym) { state.currentMonth = ym; saveState(); closeModal(); switchTab('budget'); renderAll(); };
 
     function openSettingsModal() {
+      const varCats = getVariableCatsForMonth(state.currentMonth);
       const allCats = getAllCatsForMonth(state.currentMonth);
       openModal(`
         <div class="modal-head"><h3>⚙️ Ajustes y Respaldo</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
@@ -2509,8 +2812,21 @@
           <input type="file" id="jsonFileInput" accept="application/json" style="display:none;" />
         </div>
 
-        <h4 style="margin:12px 0 8px; font-size:14px;">Categorías personalizadas</h4>
-        <button class="btn btn-soft btn-block btn-sm" style="margin-bottom:14px;" id="settingsNewCatBtn">+ Crear nueva categoría (ej. Regalos)</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0 8px;">
+          <h4 style="margin:0; font-size:14px;">Categorías (renombrar / ⚡ extraordinaria)</h4>
+          <button class="btn btn-soft btn-sm" id="settingsNewCatBtn">+ Nueva</button>
+        </div>
+        <div style="max-height:175px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:14px;">
+          ${varCats.map((c) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;">
+              <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                <span class="cat-dot" style="background:${c.color};"></span>
+                <span style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml((c.extraordinary ? '⚡ ' : '') + c.full)}</span>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="editCatFromSettings('${c.id}')">✏️</button>
+            </div>
+          `).join('')}
+        </div>
 
         <h4 style="margin:12px 0 8px; font-size:14px;">Reglas automáticas de PDF (${state.rules.length})</h4>
         <div style="display:flex; gap:6px; margin-bottom:10px;">
@@ -2520,7 +2836,7 @@
           </select>
           <button class="btn btn-emerald btn-sm" id="addRuleBtn">+</button>
         </div>
-        <div style="max-height:175px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:16px;">
+        <div style="max-height:165px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:16px;">
           ${state.rules.length === 0 ? '<div style="font-size:12px; color:var(--muted); padding:8px 0;">Sin reglas todavía</div>' : state.rules.map((r, i) => {
             const c = allCats.find((x) => x.id === r.category);
             return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px;"><span><b>${escapeHtml(r.pattern)}</b> → ${escapeHtml(c ? c.name : r.category)}</span><button style="border:none; background:none; color:#DC2626; font-weight:800; cursor:pointer;" onclick="deleteRule(${i})">✕</button></div>`;
@@ -2552,6 +2868,7 @@
       };
     }
 
+    window.editCatFromSettings = openEditCategoryModal;
     window.deleteRule = function(idx) { state.rules.splice(idx, 1); saveState(); openSettingsModal(); };
 
     function escapeHtml(s) {
@@ -2581,6 +2898,14 @@
     document.getElementById('prevMonthBtn').onclick = () => { state.currentMonth = shiftMonth(state.currentMonth, -1); saveState(); renderAll(); };
     document.getElementById('nextMonthBtn').onclick = () => { state.currentMonth = shiftMonth(state.currentMonth, 1); saveState(); renderAll(); };
 
+    document.getElementById('toggleMonthCloseBtn').onclick = () => {
+      const mData = ensureMonth(state.currentMonth);
+      mData.closed = !mData.closed;
+      saveState();
+      renderAll();
+      showToast(mData.closed ? '🔒 Mes cerrado: sobrantes sumados al ahorro' : '🔓 Mes reabierto: metas reservadas');
+    };
+
     function promptEditIncome() {
       const mData = ensureMonth(state.currentMonth);
       const val = prompt(`Nómina / Ingreso de ${formatMonthLabel(state.currentMonth, true)} (€):`, mData.income || '');
@@ -2600,8 +2925,8 @@
     document.getElementById('quickImportBtn').onclick = () => document.getElementById('quickJsonInput').click();
     document.getElementById('quickJsonInput').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; importJsonFile(f); };
 
-    document.getElementById('addCatTodoBtn').onclick = openNewCategoryModal;
-    document.getElementById('addCatVarBtn').onclick = openNewCategoryModal;
+    document.getElementById('addColTodoBtn').onclick = openAddColumnModal;
+    document.getElementById('addColVarBtn').onclick = openAddColumnModal;
     document.getElementById('editBudgetsTodoBtn').onclick = openEditAllBudgetsModal;
     document.getElementById('editBudgetsBtn').onclick = openEditAllBudgetsModal;
     document.getElementById('addFixedBtn').onclick = openAddFixedModal;
@@ -2612,7 +2937,6 @@
     document.getElementById('pdfFileInput').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; handlePdfUpload(f); };
 
     document.getElementById('txSearch').oninput = () => renderMovimientosTab(calcMonthTotals(state.currentMonth));
-    document.getElementById('isolateExtraToggle').onchange = renderHistorialTab;
     document.getElementById('modalBackdrop').onclick = (e) => { if (e.target.id === 'modalBackdrop') closeModal(); };
 
     renderAll();
