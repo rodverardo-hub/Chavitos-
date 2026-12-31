@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chavitos-pwa-v4';
+const CACHE_NAME = 'chavitos-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
