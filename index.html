@@ -370,6 +370,35 @@
     .alert-banner strong { font-size: 13px; display: block; }
     .alert-banner span { font-size: 11.5px; opacity: 0.9; }
 
+    .bank-status-bar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 9px 12px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12px; color: var(--muted);
+    }
+    .bank-status-left { min-width: 0; flex: 1; }
+    .bank-status-left strong { display: block; font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bank-status-left small { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .bank-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; background: #94A3B8; }
+    .bank-dot.on { background: #10B981; }
+    .bank-dot.warn { background: #F59E0B; }
+
+    .settings-box {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 16px;
+    }
+    .settings-box-title {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; gap: 8px;
+    }
+    .settings-box-title h4 { margin: 0; font-size: 14px; }
+    .status-pill-sm {
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+      background: #E5E7EB; color: #374151; white-space: nowrap;
+    }
+    .status-pill-sm.ok { background: var(--emerald-100); color: #065F46; }
+    .status-pill-sm.warn { background: var(--amber-100); color: var(--amber-900); }
+
     .chips-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .chips-scroll::-webkit-scrollbar { display: none; }
     .chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
@@ -553,9 +582,17 @@
     <main>
       <!-- TAB 1: BUDGET -->
       <section id="tab-budget" class="tab-view active">
+        <div id="renewBankBanner" class="alert-banner" style="display:none;">
+          <div>
+            <strong id="renewBankTitle">🔑 Permiso bancario próximo a caducar</strong>
+            <span id="renewBankSub">Toca aquí para renovar tu conexión PSD2</span>
+          </div>
+          <span style="font-size:18px; font-weight:800;">›</span>
+        </div>
+
         <div id="welcomeCard" class="welcome-card" style="display:none;">
           <h3>🌴 Bienvenido a Chavitos</h3>
-          <p>Todos tus datos se guardan 100 % en local en este dispositivo. Importa tu archivo de respaldo <b>.json</b> o configura tu nómina para empezar.</p>
+          <p>Todos tus datos se guardan 100 % en local en este dispositivo. Conecta tu banco en <b>Ajustes</b>, importa tu respaldo <b>.json</b> o configura tu nómina.</p>
           <div class="welcome-actions">
             <button class="btn btn-primary btn-sm" id="quickImportBtn">⬆️ Importar JSON</button>
             <button class="btn btn-soft btn-sm" id="quickIncomeBtn">💶 Poner Nómina</button>
@@ -569,7 +606,7 @@
             <div class="hero-bal-wrap" id="editBalanceBtn">
               <div class="hero-sub">En cuenta bancaria ✎</div>
               <div class="hero-big" id="heroBankBalance">—</div>
-              <div class="hero-date" id="heroBankDate">Sube un PDF o toca para poner tu saldo</div>
+              <div class="hero-date" id="heroBankDate">Conecta tu banco o toca para poner tu saldo</div>
             </div>
             <div class="income-chip" id="editIncomeBtn">
               <span>Nómina ✎</span>
@@ -681,17 +718,25 @@
         </div>
       </section>
 
-      <!-- TAB 2: MOVIMIENTOS & PDFs -->
+      <!-- TAB 2: MOVIMIENTOS & BANCO -->
       <section id="tab-movimientos" class="tab-view">
         <div class="action-row">
-          <button class="btn btn-primary" id="uploadPdfBtn">📄 Subir PDF Bancario</button>
+          <button class="btn btn-primary" id="syncBankBtn">🔄 Sincronizar banco</button>
           <button class="btn btn-soft" id="addTxBtn">+ Manual</button>
           <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" style="display:none;" />
         </div>
 
+        <div id="bankStatusBar" class="bank-status-bar">
+          <div class="bank-status-left">
+            <strong id="bankStatusTitle"><span class="bank-dot"></span>Banco sin configurar</strong>
+            <small id="bankStatusSub">Configura tu Worker en ⚙️ Ajustes para sincronizar</small>
+          </div>
+          <button class="btn btn-soft btn-sm" id="bankStatusActionBtn">Configurar</button>
+        </div>
+
         <div id="pdfProgressBox" class="pdf-progress">
           <div class="pdf-progress-top">
-            <span id="pdfProgressLabel">Analizando PDF...</span>
+            <span id="pdfProgressLabel">Sincronizando...</span>
             <span id="pdfProgressPct">0%</span>
           </div>
           <div class="pdf-progress-track">
@@ -788,6 +833,40 @@
     }
 
     const STORAGE_KEY = 'chavitos_app_state_v2';
+    const BANK_CFG_KEY = 'chavitos_bank_cfg_v1';
+
+    function loadBankConfig() {
+      try {
+        const raw = localStorage.getItem(BANK_CFG_KEY);
+        if (!raw) return { workerUrl: '', token: '', connected: false, aspsp: null, validUntil: null, daysLeft: null, lastSync: null, callsToday: 0, lastError: null };
+        return { workerUrl: '', token: '', connected: false, aspsp: null, validUntil: null, daysLeft: null, lastSync: null, callsToday: 0, lastError: null, ...JSON.parse(raw) };
+      } catch (e) {
+        return { workerUrl: '', token: '', connected: false, aspsp: null, validUntil: null, daysLeft: null, lastSync: null, callsToday: 0, lastError: null };
+      }
+    }
+
+    let bankCfg = loadBankConfig();
+
+    function saveBankConfig() {
+      try { localStorage.setItem(BANK_CFG_KEY, JSON.stringify(bankCfg)); } catch (e) {}
+    }
+
+    function normalizeWorkerUrl(u) {
+      let s = String(u || '').trim().replace(/\/+$/, '');
+      if (s && !/^https?:\/\//i.test(s)) s = 'https://' + s;
+      return s;
+    }
+
+    function isBankConfigured() {
+      return Boolean(normalizeWorkerUrl(bankCfg.workerUrl) && String(bankCfg.token || '').trim());
+    }
+
+    function getConnectUrl() {
+      const base = normalizeWorkerUrl(bankCfg.workerUrl);
+      const tok = String(bankCfg.token || '').trim();
+      if (!base || !tok) return '';
+      return `${base}/connect?token=${encodeURIComponent(tok)}`;
+    }
 
     const BASE_VARIABLE_CATS = [
       { id: 'supermercado', name: 'Súper', full: 'Supermercado', color: '#10B981', defaultBudget: 0, extraordinary: false },
@@ -1108,9 +1187,9 @@
 
     function setPdfProgress(show, label = '', pct = 0) {
       const box = document.getElementById('pdfProgressBox');
-      const btn = document.getElementById('uploadPdfBtn');
-      if (!show) { box.style.display = 'none'; btn.disabled = false; return; }
-      btn.disabled = true;
+      const btn = document.getElementById('syncBankBtn');
+      if (!show) { box.style.display = 'none'; if (btn) btn.disabled = false; return; }
+      if (btn) btn.disabled = true;
       box.style.display = 'block';
       document.getElementById('pdfProgressLabel').textContent = label;
       const clamped = Math.max(5, Math.min(100, Math.round(pct)));
@@ -1154,9 +1233,229 @@
       if (calc.unclassCount > 0) { badge.style.display = 'grid'; badge.textContent = calc.unclassCount; }
       else badge.style.display = 'none';
 
+      renderBankStatusUi();
       renderBudgetTab(calc);
       renderMovimientosTab(calc);
       renderHistorialTab();
+    }
+
+    function formatShortSyncTime(iso) {
+      if (!iso) return 'Sin sincronizar aún';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm} ${hh}:${mi}`;
+    }
+
+    function renderBankStatusUi() {
+      // 1. Banner de renovación PSD2 en Budget si faltan <= 7 días
+      const renewBanner = document.getElementById('renewBankBanner');
+      if (isBankConfigured() && bankCfg.connected && typeof bankCfg.daysLeft === 'number' && bankCfg.daysLeft <= 7) {
+        renewBanner.style.display = 'flex';
+        document.getElementById('renewBankTitle').textContent = bankCfg.daysLeft <= 0
+          ? '🔑 Permiso bancario caducado'
+          : `🔑 Permiso bancario caduca en ${bankCfg.daysLeft} ${bankCfg.daysLeft === 1 ? 'día' : 'días'}`;
+        document.getElementById('renewBankSub').textContent = `Toca aquí para renovar ${bankCfg.aspsp || 'tu banco'} (PSD2 cada 90 días)`;
+        renewBanner.onclick = () => {
+          const u = getConnectUrl();
+          if (u) window.open(u, '_blank');
+        };
+      } else {
+        renewBanner.style.display = 'none';
+      }
+
+      // 2. Botón principal y barra de estado en Movimientos
+      const syncBtn = document.getElementById('syncBankBtn');
+      const titleEl = document.getElementById('bankStatusTitle');
+      const subEl = document.getElementById('bankStatusSub');
+      const actBtn = document.getElementById('bankStatusActionBtn');
+
+      if (!isBankConfigured()) {
+        syncBtn.textContent = '🏦 Conectar banco';
+        titleEl.innerHTML = `<span class="bank-dot"></span>Sin conexión bancaria`;
+        subEl.textContent = 'Configura tu Worker en ⚙️ Ajustes';
+        actBtn.textContent = 'Configurar';
+        actBtn.onclick = openSettingsModal;
+      } else if (!bankCfg.connected) {
+        syncBtn.textContent = '🔄 Sincronizar banco';
+        titleEl.innerHTML = `<span class="bank-dot warn"></span>Worker listo · falta autorizar banco`;
+        subEl.textContent = 'Pulsa Conectar para autorizar en tu banco';
+        actBtn.textContent = 'Conectar';
+        actBtn.onclick = () => { const u = getConnectUrl(); if (u) window.open(u, '_blank'); };
+      } else {
+        const callsTxt = typeof bankCfg.callsToday === 'number' ? ` (${bankCfg.callsToday}/4 hoy)` : '';
+        syncBtn.textContent = `🔄 Sincronizar banco`;
+        const dotCls = (typeof bankCfg.daysLeft === 'number' && bankCfg.daysLeft <= 7) ? 'warn' : 'on';
+        titleEl.innerHTML = `<span class="bank-dot ${dotCls}"></span>${escapeHtml(bankCfg.aspsp || 'Banco conectado')}`;
+        subEl.textContent = `Última sync: ${formatShortSyncTime(bankCfg.lastSync)}${callsTxt}`;
+        actBtn.textContent = 'Leer caché';
+        actBtn.onclick = () => syncFromCloudflare({ live: false, silent: false });
+      }
+    }
+
+    // =========================================================
+    // SINCRONIZACIÓN ENABLE BANKING VIA CLOUDFLARE WORKER
+    // =========================================================
+    async function syncFromCloudflare({ live = false, days = 7, silent = false } = {}) {
+      if (!isBankConfigured()) {
+        if (!silent) {
+          showToast('Primero guarda la URL del Worker y tu clave en Ajustes');
+          openSettingsModal();
+        }
+        return false;
+      }
+
+      const base = normalizeWorkerUrl(bankCfg.workerUrl);
+      const token = String(bankCfg.token || '').trim();
+      const endpoint = live ? `${base}/sync?days=${days}` : `${base}/data`;
+
+      if (!silent) {
+        setPdfProgress(true, live ? `🏦 Consultando tu banco (últimos ${days} días)...` : '☁️ Actualizando desde caché...', 35);
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: live ? 'POST' : 'GET',
+          headers: { 'X-Chavitos-Token': token }
+        });
+
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          const errMsg = (data && data.error) || `Error HTTP ${res.status}`;
+          throw new Error(errMsg);
+        }
+
+        // Actualizar metadatos de conexión en localStorage separado
+        bankCfg.connected = Boolean(data.connected);
+        bankCfg.aspsp = data.aspsp || bankCfg.aspsp;
+        bankCfg.validUntil = data.valid_until || bankCfg.validUntil;
+        bankCfg.daysLeft = typeof data.days_left === 'number' ? data.days_left : bankCfg.daysLeft;
+        bankCfg.lastSync = data.last_sync || new Date().toISOString();
+        bankCfg.callsToday = typeof data.calls_today === 'number' ? data.calls_today : bankCfg.callsToday;
+        bankCfg.lastError = data.last_error || null;
+        saveBankConfig();
+
+        if (!silent) setPdfProgress(true, '✨ Integrando movimientos y saldo...', 85);
+
+        const merged = mergeBankPayload(data);
+
+        if (!silent) setPdfProgress(false);
+
+        if (merged.added > 0 || merged.balUpdated) {
+          saveState();
+          renderAll();
+        } else {
+          renderBankStatusUi();
+        }
+
+        if (!silent) {
+          const balTxt = merged.balUpdated && state.bankBalance ? ` · Saldo: ${eur(state.bankBalance.amount)}` : '';
+          if (merged.added > 0) {
+            showToast(`✅ ${merged.added} nuevos movimientos${balTxt}`);
+          } else if (data.connected) {
+            showToast(`✅ Todo al día${balTxt}`);
+          } else {
+            showToast('Worker conectado — falta autorizar tu banco');
+          }
+        }
+        return true;
+      } catch (err) {
+        console.error('Bank sync error:', err);
+        if (!silent) {
+          setPdfProgress(false);
+          showToast(`❌ ${err.message || 'No se pudo conectar con el Worker'}`);
+        }
+        return false;
+      }
+    }
+
+    function mergeBankPayload(data) {
+      let balUpdated = false;
+      if (data && data.balance && typeof data.balance.amount === 'number' && !isNaN(data.balance.amount)) {
+        const newDate = data.balance.date || '';
+        const curDate = state.bankBalance && state.bankBalance.date ? state.bankBalance.date : '';
+        if (!curDate || !newDate || dateToSortKey(newDate) >= dateToSortKey(curDate)) {
+          if (!state.bankBalance || Math.abs(state.bankBalance.amount - data.balance.amount) >= 0.005 || curDate !== newDate) {
+            state.bankBalance = { amount: Math.round(data.balance.amount * 100) / 100, date: newDate };
+            balUpdated = true;
+          }
+        }
+      }
+
+      const incoming = Array.isArray(data && data.transactions) ? data.transactions : [];
+      if (incoming.length === 0) return { added: 0, dupes: 0, balUpdated };
+
+      const byMonth = {};
+      incoming.forEach((raw) => {
+        if (!raw || !raw.date || typeof raw.amount !== 'number' || raw.amount === 0) return;
+        const parts = String(raw.date).split('/');
+        if (parts.length !== 3) return;
+        const ym = `${parts[2]}-${parts[1]}`;
+        if (!byMonth[ym]) byMonth[ym] = [];
+        byMonth[ym].push(raw);
+      });
+
+      let added = 0, dupes = 0;
+
+      Object.entries(byMonth).forEach(([ym, txs]) => {
+        const mData = ensureMonth(ym);
+        const existingByBankId = new Set(
+          mData.transactions.map((e) => e.bankId).filter(Boolean)
+        );
+        // Pool para emparejar movimientos antiguos (importados por PDF) sin duplicar varios Bizums iguales el mismo día
+        const legacyPool = mData.transactions
+          .filter((e) => !e.bankId)
+          .map((e) => ({ tx: e, used: false, norm: normalizeMerchantKey(e.merchant) }));
+
+        const toAdd = [];
+        txs.forEach((raw) => {
+          const bId = raw.bank_id || null;
+          if (bId && existingByBankId.has(bId)) {
+            dupes++;
+            return;
+          }
+
+          const norm = normalizeMerchantKey(raw.merchant);
+          const legacyMatch = legacyPool.find((item) => {
+            if (item.used) return false;
+            if (item.tx.date !== raw.date) return false;
+            if (Math.abs(item.tx.amount - raw.amount) >= 0.01) return false;
+            // Si es un Bizum del mismo día e importe, considerar coincidencia con el PDF previo
+            const bothBizum = norm.includes('BIZUM') && item.norm.includes('BIZUM');
+            return bothBizum || item.norm === norm || (norm.length >= 4 && item.norm.startsWith(norm.slice(0, 5))) || (item.norm.length >= 4 && norm.startsWith(item.norm.slice(0, 5)));
+          });
+
+          if (legacyMatch) {
+            legacyMatch.used = true;
+            if (bId) legacyMatch.tx.bankId = bId;
+            dupes++;
+            return;
+          }
+
+          if (bId) existingByBankId.add(bId);
+          const merchLabel = raw.merchant || raw.remittance || 'Movimiento';
+          const classifyStr = raw.remittance ? `${merchLabel} ${raw.remittance}` : merchLabel;
+          toAdd.push({
+            id: 'eb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            bankId: bId,
+            date: raw.date,
+            merchant: merchLabel,
+            amount: Math.round(raw.amount * 100) / 100,
+            category: autoClassify(classifyStr, raw.amount)
+          });
+          added++;
+        });
+
+        if (toAdd.length > 0) {
+          mData.transactions = [...toAdd, ...mData.transactions];
+          mData.transactions.sort((a, b) => dateToSortKey(b.date).localeCompare(dateToSortKey(a.date)));
+        }
+      });
+
+      return { added, dupes, balUpdated };
     }
 
     function buildColumnUnitHtml({ name, spent, budget, color, maxVal, badgeTxt, badgeClass, metaTxt, isSavings = false, isFijo = false, valOverride = null, extraordinary = false }) {
@@ -2803,8 +3102,43 @@
     function openSettingsModal() {
       const varCats = getVariableCatsForMonth(state.currentMonth);
       const allCats = getAllCatsForMonth(state.currentMonth);
+      const configured = isBankConfigured();
+      const statusCls = bankCfg.connected
+        ? ((typeof bankCfg.daysLeft === 'number' && bankCfg.daysLeft <= 7) ? 'warn' : 'ok')
+        : '';
+      const statusTxt = bankCfg.connected
+        ? `${bankCfg.aspsp || 'Conectado'}${typeof bankCfg.daysLeft === 'number' ? ` · ${bankCfg.daysLeft}d` : ''}`
+        : (configured ? 'Sin vincular' : 'No configurado');
+
       openModal(`
-        <div class="modal-head"><h3>⚙️ Ajustes y Respaldo</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+        <div class="modal-head"><h3>⚙️ Ajustes y Banco</h3><button class="close-btn" onclick="closeModal()">✕</button></div>
+
+        <!-- CONEXIÓN BANCARIA (ENABLE BANKING / CLOUDFLARE WORKER) -->
+        <div class="settings-box">
+          <div class="settings-box-title">
+            <h4>🏦 Conexión Bancaria</h4>
+            <span class="status-pill-sm ${statusCls}">${escapeHtml(statusTxt)}</span>
+          </div>
+          <div class="form-group" style="margin-bottom:9px;">
+            <label>URL de tu Worker en Cloudflare</label>
+            <input type="url" class="form-input" id="cfgWorkerUrl" placeholder="https://chavitos-sync.tu-usuario.workers.dev" value="${escapeHtml(bankCfg.workerUrl || '')}" />
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label>APP_SECRET (se guarda solo en este móvil)</label>
+            <input type="password" class="form-input" id="cfgWorkerToken" placeholder="Tu clave secreta" value="${escapeHtml(bankCfg.token || '')}" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <button class="btn btn-primary btn-sm" id="saveBankCfgBtn">💾 Guardar y probar</button>
+            <button class="btn btn-soft btn-sm" id="openBankConnectBtn">🔗 Conectar / Renovar</button>
+          </div>
+          ${configured ? `
+            <button class="btn btn-soft btn-block btn-sm" id="sync30DaysBtn">🔄 Traer últimos 30 días en vivo</button>
+            <div style="font-size:11px; color:var(--muted); margin-top:7px;">
+              Última sync: <b>${escapeHtml(formatShortSyncTime(bankCfg.lastSync))}</b>${typeof bankCfg.callsToday === 'number' ? ` · Llamadas hoy: <b>${bankCfg.callsToday}/4</b>` : ''}
+            </div>
+          ` : ''}
+        </div>
+
         <h4 style="margin:0 0 8px; font-size:14px;">Tus datos locales (.json)</h4>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px;">
           <button class="btn btn-primary btn-sm" id="importJsonBtn">⬆️ Importar JSON</button>
@@ -2816,7 +3150,7 @@
           <h4 style="margin:0; font-size:14px;">Categorías (renombrar / ⚡ extraordinaria)</h4>
           <button class="btn btn-soft btn-sm" id="settingsNewCatBtn">+ Nueva</button>
         </div>
-        <div style="max-height:175px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:14px;">
+        <div style="max-height:170px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:14px;">
           ${varCats.map((c) => `
             <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:13px;">
               <div style="display:flex; align-items:center; gap:8px; min-width:0;">
@@ -2828,7 +3162,7 @@
           `).join('')}
         </div>
 
-        <h4 style="margin:12px 0 8px; font-size:14px;">Reglas automáticas de PDF (${state.rules.length})</h4>
+        <h4 style="margin:12px 0 8px; font-size:14px;">Reglas automáticas (${state.rules.length})</h4>
         <div style="display:flex; gap:6px; margin-bottom:10px;">
           <input type="text" class="form-input" id="newRulePat" placeholder="Comercio (ej: LIDL)" style="flex:1;" />
           <select class="form-input" id="newRuleCat" style="width:130px;">
@@ -2836,14 +3170,61 @@
           </select>
           <button class="btn btn-emerald btn-sm" id="addRuleBtn">+</button>
         </div>
-        <div style="max-height:165px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:16px;">
+        <div style="max-height:155px; overflow-y:auto; border:1px solid var(--border); border-radius:12px; padding:6px 10px; margin-bottom:16px;">
           ${state.rules.length === 0 ? '<div style="font-size:12px; color:var(--muted); padding:8px 0;">Sin reglas todavía</div>' : state.rules.map((r, i) => {
             const c = allCats.find((x) => x.id === r.category);
             return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--border); font-size:12.5px;"><span><b>${escapeHtml(r.pattern)}</b> → ${escapeHtml(c ? c.name : r.category)}</span><button style="border:none; background:none; color:#DC2626; font-weight:800; cursor:pointer;" onclick="deleteRule(${i})">✕</button></div>`;
           }).join('')}
         </div>
+
+        <!-- PLAN B: IMPORTAR PDF (ESCONDIDO AQUÍ POR SI HACE FALTA) -->
+        <div class="settings-box" style="margin-bottom:14px;">
+          <div class="settings-box-title" style="margin-bottom:6px;">
+            <h4>📄 Plan B: Extracto PDF</h4>
+          </div>
+          <p style="margin:0 0 9px; font-size:11.5px; color:var(--muted);">Importación manual de PDFs bancarios en local (texto u OCR) por si alguna vez falla la conexión bancaria.</p>
+          <button class="btn btn-soft btn-block btn-sm" id="settingsUploadPdfBtn">📄 Subir extracto PDF</button>
+        </div>
+
         <button class="btn btn-danger btn-block btn-sm" id="resetAppBtn">Borrar todos los datos locales</button>
       `);
+
+      document.getElementById('saveBankCfgBtn').onclick = async () => {
+        const wUrl = normalizeWorkerUrl(document.getElementById('cfgWorkerUrl').value);
+        const tok = document.getElementById('cfgWorkerToken').value.trim();
+        if (!wUrl || !tok) return showToast('Completa la URL del Worker y tu APP_SECRET');
+        bankCfg.workerUrl = wUrl;
+        bankCfg.token = tok;
+        saveBankConfig();
+        closeModal();
+        switchTab('movimientos');
+        await syncFromCloudflare({ live: false, silent: false });
+      };
+
+      document.getElementById('openBankConnectBtn').onclick = () => {
+        const wUrl = normalizeWorkerUrl(document.getElementById('cfgWorkerUrl').value);
+        const tok = document.getElementById('cfgWorkerToken').value.trim();
+        if (!wUrl || !tok) return showToast('Primero pega la URL del Worker y tu APP_SECRET');
+        bankCfg.workerUrl = wUrl;
+        bankCfg.token = tok;
+        saveBankConfig();
+        window.open(`${wUrl}/connect?token=${encodeURIComponent(tok)}`, '_blank');
+      };
+
+      const sync30Btn = document.getElementById('sync30DaysBtn');
+      if (sync30Btn) {
+        sync30Btn.onclick = async () => {
+          closeModal();
+          switchTab('movimientos');
+          await syncFromCloudflare({ live: true, days: 30, silent: false });
+        };
+      }
+
+      document.getElementById('settingsUploadPdfBtn').onclick = () => {
+        closeModal();
+        switchTab('movimientos');
+        document.getElementById('pdfFileInput').click();
+      };
 
       document.getElementById('settingsNewCatBtn').onclick = openNewCategoryModal;
       document.getElementById('addRuleBtn').onclick = () => {
@@ -2862,7 +3243,7 @@
       document.getElementById('importJsonBtn').onclick = () => document.getElementById('jsonFileInput').click();
       document.getElementById('jsonFileInput').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; importJsonFile(f); };
       document.getElementById('resetAppBtn').onclick = () => {
-        if (confirm('¿Seguro que quieres borrar todos los datos locales de este dispositivo?')) {
+        if (confirm('¿Seguro que quieres borrar todos los datos locales de este dispositivo? (Tu conexión bancaria se mantiene)')) {
           localStorage.removeItem(STORAGE_KEY); state = createEmptyState(); saveState(); renderAll(); closeModal(); showToast('Datos locales borrados');
         }
       };
@@ -2933,13 +3314,21 @@
     document.getElementById('addTxBtn').onclick = openAddTxModal;
     document.getElementById('settingsBtn').onclick = openSettingsModal;
 
-    document.getElementById('uploadPdfBtn').onclick = () => document.getElementById('pdfFileInput').click();
+    document.getElementById('syncBankBtn').onclick = () => {
+      if (!isBankConfigured()) { openSettingsModal(); return; }
+      syncFromCloudflare({ live: true, days: 7, silent: false });
+    };
     document.getElementById('pdfFileInput').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; handlePdfUpload(f); };
 
     document.getElementById('txSearch').oninput = () => renderMovimientosTab(calcMonthTotals(state.currentMonth));
     document.getElementById('modalBackdrop').onclick = (e) => { if (e.target.id === 'modalBackdrop') closeModal(); };
 
     renderAll();
+
+    // Auto-sincronización silenciosa desde caché KV de Cloudflare al abrir la app (0 llamadas al banco)
+    if (isBankConfigured()) {
+      syncFromCloudflare({ live: false, silent: true });
+    }
   </script>
 </body>
 </html>

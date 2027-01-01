@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chavitos-pwa-v6';
+const CACHE_NAME = 'chavitos-pwa-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -32,6 +32,17 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+
+  // Never intercept or cache bank sync / Cloudflare Worker API calls
+  if (
+    req.headers.has('X-Chavitos-Token') ||
+    url.hostname.endsWith('.workers.dev') ||
+    url.pathname.endsWith('/data') ||
+    url.pathname.endsWith('/sync') ||
+    url.pathname.endsWith('/connect')
+  ) {
+    return;
+  }
 
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith(
